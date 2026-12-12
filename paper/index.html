@@ -54,7 +54,7 @@
 <!-- ======================= 1 ======================= -->
 <section id="s1">
 <h2 class="sec"><span class="n">1</span>Ներածություն</h2>
-<p>1894 թվականին Կարլ Պիրսոնը ուսումնասիրում էր Նեապոլի ծոցի ծովախեցգետինների չափումները։ Նրան թվում էր, որ տվյալները գալիս են ոչ թե մեկ, այլ երկու տարբեր պոպուլյացիայից։ Նա կառուցեց երկու նորմալ բաշխումների խառնուրդ և դրա հինգ պարամետրը գտավ մոմենտների մեթոդով։ Դրա համար ձեռքով լուծեց <span class="check">իններորդ աստիճանի բազմանդամային հավասարում</span>։ Այսօր նույն խնդիրը EM ալգորիթմը լուծում է վայրկյանների ընթացքում։</p>
+<p>1894 թվականին Կարլ Պիրսոնը ուսումնասիրում էր կենսաբան Ուելդոնի տվյալները. Նեապոլում բռնված 1000 ծովախեցգետնի «ճակատի» լայնության և մարմնի երկարության հարաբերությունը (Pearson, 1894)։ Հիստոգրամը մի փոքր թեք էր, և Պիրսոնը ենթադրեց, որ տվյալները գալիս են ոչ թե մեկ, այլ երկու պոպուլյացիայից։ Նա կառուցեց երկու նորմալ բաշխումների խառնուրդ և դրա հինգ պարամետրը գտավ մոմենտների մեթոդով։ Դրա համար ձեռքով լուծեց իններորդ աստիճանի բազմանդամային հավասարում։ Ստացավ երկու լուծում և ընտրեց այն, որն ավելի լավ էր համապատասխանում վեցերորդ մոմենտին։ Այսօր նույն խնդիրը EM ալգորիթմը լուծում է վայրկյանից կարճ ժամանակում։ Սակայն, ինչպես կտեսնենք 8-րդ բաժնում, այս տվյալների ճշմարտանմանությունը գրեթե հարթ է, և EM-ին պետք են հազարավոր իտերացիաներ։ Բացի այդ, մեկ թեք բաշխումն էլ է տվյալները նկարագրում ընդունելի ճշգրտությամբ, ուստի խառնուրդի լավ համապատասխանությունը դեռ չի ապացուցում, որ տեսակները երկուսն են։</p>
 <p>Նման խնդիր կարող ենք դնել նաև մեր օրերում։ Ենթադրենք՝ ունենք մեծահասակների հասակների ցուցակ, բայց չգիտենք, թե որն է տղամարդու, որը՝ կնոջ։ Հասակների հիստոգրամը մեկ գագաթ ունի, թեև իրականում այն երկու խմբի խառնուրդ է։ Կարո՞ղ է ալգորիթմը «տեսնել» թաքնված խմբերը, երբ աչքը դրանք չի տեսնում։</p>
 <p>EM ալգորիթմը (Dempster, Laird, Rubin, 1977) այսպիսի խնդիրների ստանդարտ գործիքն է։ Այն պարզ է իրականացնել, և յուրաքանչյուր քայլում ճշմարտանմանությունը չի նվազում։ Սակայն ալգորիթմը կարող է կանգ առնել սխալ կետում, կարող է զուգամիտել շատ դանդաղ, և եթե մոդելը սխալ է, նրա տված պատասխանը կարող է նշանակել ոչ այն, ինչ մենք կարծում ենք։ Այս աշխատանքում մենք պատասխանում ենք երեք հարցի.</p>
 <ol>
@@ -143,7 +143,7 @@
 <p>Թեորեմ 1-ը չի ասում, որ \(\theta^{(t)}\)-ն զուգամիտում է MLE-ին։ Պարզ օրինակ. եթե սկզբում երկու բաղադրիչները նույնն են՝ \(\mu_1^{(0)}=\mu_2^{(0)}\) և \(\sigma_1^{(0)}=\sigma_2^{(0)}\), ապա (4)-ից \(r_{ik}^{(0)}=\pi_k^{(0)}\) բոլոր \(i\)-երի համար։ M-քայլից հետո երկու բաղադրիչն էլ ունեն նույն \(\bar x\) միջինը և նույն նմուշային դիսպերսիան, և սա կրկնվում է ամեն իտերացիայում։ Ալգորիթմը երբեք չի բաժանում բաղադրիչները, թեև տվյալները կարող են ունենալ երկու հստակ խումբ։</p>
 <aside class="todo"><span class="h">Գրելու ենք</span>
   <ul>
-    <li>Wu-ի (1983) թեորեմը. ինչ պայմաններում են սահմանային կետերը ստացիոնար կետեր։ Նշել, որ DLR-ի բնօրինակ ապացույցում սխալ կար։</li>
+    <li>Wu-ի (1983) թեորեմը. ինչ պայմաններում են սահմանային կետերը ստացիոնար կետեր։ Նշել, որ DLR-ի բնօրինակ ապացույցում սխալ կար (Boyles, 1983; Wu, 1983)։</li>
     <li>Ստուգել, որ վերը նշված անշարժ կետը ստացիոնար կետ է, և պարզել, թե երբ է այն թամբակետ։</li>
     <li>Կապ k-means-ի հետ. \(\sigma\to0\) սահմանում E-քայլը դառնում է «կոշտ» վերագրում։</li>
   </ul>
@@ -158,7 +158,8 @@
     <li>Լոկալ գծային զուգամիտություն. \(\theta^{(t+1)}-\hat\theta\approx J\,(\theta^{(t)}-\hat\theta)\), որտեղ \(J=I_c^{-1}I_m\)-ն բացակայող ինֆորմացիայի բաժինն է (DLR, 1977; Meng &amp; Rubin, 1991)։</li>
     <li>Ինչու է EM-ը դանդաղ, երբ բաղադրիչները համընկնում են։ Կապ Ֆիշերի ինֆորմացիայի հետ։</li>
     <li>EM-ը որպես գրադիենտային քայլ դրական որոշյալ մատրիցով (Xu &amp; Jordan, 1996)։ Համեմատություն Նյուտոնի մեթոդի հետ. արագություն և կայունություն։</li>
-    <li>Արագացումներ. Aitken, SQUAREM (կարճ)։</li>
+    <li>Ցենզուրացված տվյալների օրինակ. էքսպոնենցիալ բաշխում, \(r\) դիտարկում ամբողջական, \(n-r\)-ը ցենզուրացված։ EM-ի քայլը \(\theta^{(t+1)}=\big(S+(n-r)\,\theta^{(t)}\big)/n\), սահմանը \(\hat\theta=S/r\), և \(\theta^{(t+1)}-\hat\theta=\tfrac{n-r}{n}(\theta^{(t)}-\hat\theta)\)։ Արագությունը ճիշտ հավասար է բացակայող ինֆորմացիայի բաժնին. ամբողջական ապացույց։</li>
+    <li>Արագացումներ. Aitken, SQUAREM (Varadhan &amp; Roland, 2008)։</li>
   </ul>
 </aside>
 </section>
@@ -169,9 +170,9 @@
 <aside class="todo"><span class="h">Պլանավորված բովանդակություն</span>
   <ul>
     <li>Նույնականացելիություն մինչև պիտակների տեղափոխություն (Teicher, 1963)։ Պիտակների փոխատեղում (label switching)։</li>
-    <li>Անսահմանափակ ճշմարտանմանություն. \(\mu_1=x_1\), \(\sigma_1\to0\) դեպքում \(\ell\to\infty\)։ Ինչու է սա վտանգավոր և ինչ անել (Hathaway, 1985)։</li>
+    <li>Անսահմանափակ ճշմարտանմանություն. \(\mu_1=x_1\), \(\sigma_1\to0\) դեպքում \(\ell\to\infty\)։ Ինչու է սա վտանգավոր և ինչ անել (Kiefer &amp; Wolfowitz, 1956; Hathaway, 1985)։</li>
     <li>MLE-ի համապատասխանություն և ասիմպտոտիկ նորմալություն. \(\sqrt n(\hat\theta-\theta^*)\to\mathcal N(0,I(\theta^*)^{-1})\)։</li>
-    <li>Ստանդարտ սխալներ. Louis-ի բանաձև (1982), բութստրեպ։</li>
+    <li>Ստանդարտ սխալներ. Louis-ի բանաձև (1982), SEM (Meng &amp; Rubin, 1991), բութստրեպ։</li>
     <li>Լավ բաժանված բաղադրիչներ և սկզբնարժեքավորում. Xu, Hsu, Maleki (2016), Balakrishnan, Wainwright, Yu (2017), Jin et al. (2016)։</li>
   </ul>
 </aside>
@@ -184,8 +185,8 @@
   <ul>
     <li>White-ի թեորեմը (1982). \(\hat\theta_n\to\theta^\dagger=\arg\min_\theta \mathrm{KL}(P\,\|\,F_\theta)\)։</li>
     <li>Սենդվիչ դիսպերսիա \(A^{-1}BA^{-1}\) և ինչու են սովորական CI-ները սխալ։</li>
-    <li>Ավելորդ բաղադրիչներ. տվյալները՝ \(\mathcal N(0,1)\), մոդելը՝ 2 բաղադրիչ։ Դանդաղ զուգամիտություն և \(n^{-1/4}\) ճշգրտություն (Dwivedi et al., 2020)։</li>
-    <li>Բաղադրիչների քանակի ընտրություն. BIC, ICL։ Ինչու LRT-ն \(\chi^2\) բաշխում չունի։</li>
+    <li>Ավելորդ բաղադրիչներ. տվյալները՝ \(\mathcal N(0,1)\), մոդելը՝ \(\tfrac12\mathcal N(\theta,1)+\tfrac12\mathcal N(-\theta,1)\)։ EM-ի քայլը \(\theta\leftarrow\frac1n\sum x_i\tanh(\theta x_i)\), պոպուլյացիայում \(\theta\leftarrow\theta-\theta^3+O(\theta^5)\). զուգամիտությունը գծային չէ, իսկ ճշգրտությունը \(n^{-1/4}\) է (Dwivedi et al., 2020; Chen, 1995; Heinrich &amp; Kahn, 2018)։</li>
+    <li>Բաղադրիչների քանակի ընտրություն. BIC (Schwarz, 1978), ICL (Biernacki et al., 2000)։ Ինչու LRT-ն \(\chi^2\) բաշխում չունի, և բութստրեպ LRT (McLachlan, 1987)։</li>
     <li>Ծանր պոչեր և թեքություն. BIC-ը ավելացնում է բաղադրիչներ, որոնք «խմբեր» չեն։</li>
   </ul>
 </aside>
@@ -197,12 +198,14 @@
 <p>Բոլոր փորձերում տվյալները գեներացնում ենք հայտնի մոդելից, որպեսզի իրական պատասխանը հայտնի լինի։ Յուրաքանչյուր պայման կրկնում ենք <span class="check">500</span> անգամ ֆիքսված seed-ով և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ EM-ը գրել ենք զրոյից (կոդը՝ <code>code/em_gmm.py</code>) և համեմատել ենք պատրաստի իրականացման հետ։</p>
 <aside class="todo"><span class="h">Փորձեր</span>
   <ul>
-    <li>1. Բաժանվածություն և արագություն։</li>
-    <li>2. Սկզբնարժեքավորում և լոկալ մաքսիմումներ։</li>
+    <li>1. Բաժանվածություն և արագություն, EM և SQUAREM։</li>
+    <li>2. Սկզբնարժեքավորում, լոկալ մաքսիմումներ, պիտակների փոխատեղում։</li>
     <li>3. \(\sigma\to0\) փլուզում։</li>
     <li>4. Ավելորդ բաղադրիչ, սխալը ըստ \(n\)-ի։</li>
     <li>5. Սխալ մոդել. t, skew-normal, lognormal։</li>
     <li>6. Վստահության միջակայքերի ծածկույթ։</li>
+    <li>7. Ցենզուրացված տվյալներ. չափված արագությունը և \((n-r)/n\)-ը։</li>
+    <li>Մեր EM-ը և R-ի <code>mclust</code>, <code>mixtools</code> փաթեթները նույն տվյալների վրա (Scrucca et al., 2016; Benaglia et al., 2009)։</li>
   </ul>
 </aside>
 </section>
@@ -212,10 +215,11 @@
 <h2 class="sec"><span class="n">8</span>Իրական տվյալներ</h2>
 <aside class="todo"><span class="h">Օրինակներ</span>
   <ul>
-    <li>Մարդկանց հասակ. խառնուրդ առանց երկու գագաթի։</li>
-    <li>Old Faithful գեյզեր։</li>
-    <li>Գալակտիկաների արագություններ (Roeder, 1990). քանի՞ բաղադրիչ։</li>
-    <li>Palmer penguins. թաքցված տեսակներ։</li>
+    <li>Պիրսոնի խեցգետինները (Pearson, 1894). 1000 խեցգետին, 29 խմբով (<code>data/pearson_crabs.csv</code>)։ Հարթ ճշմարտանմանություն, դանդաղ EM, և մեկ թեք բաշխումը որպես այլընտրանք։</li>
+    <li>Մարդկանց հասակ (NHANES 2017–2020, CDC/NCHS). խառնուրդ առանց երկու գագաթի (Schilling et al., 2002)։</li>
+    <li>Old Faithful գեյզեր (Azzalini &amp; Bowman, 1990)։</li>
+    <li>Գալակտիկաների արագություններ (Postman et al., 1986; Roeder, 1990). քանի՞ բաղադրիչ։</li>
+    <li>Palmer penguins (Gorman et al., 2014; Horst et al., 2020). թաքցված տեսակներ, մոդելային կլաստերավորում (Fraley &amp; Raftery, 2002)։</li>
   </ul>
 </aside>
 </section>
@@ -235,23 +239,47 @@
 <section id="refs">
 <h2 class="sec">Գրականություն</h2>
 <ol class="refs">
-  <li>Balakrishnan, S., Wainwright, M. J., Yu, B. (2017). Statistical guarantees for the EM algorithm: from population to sample-based analysis. <em>Annals of Statistics</em>, 45(1), 77–120.</li>
-  <li>Dempster, A. P., Laird, N. M., Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. <em>JRSS B</em>, 39(1), 1–38.</li>
-  <li>Dwivedi, R., Ho, N., Khamaru, K., Wainwright, M. J., Jordan, M. I., Yu, B. (2020). Singularity, misspecification and the convergence rate of EM. <em>Annals of Statistics</em>, 48(6).</li>
-  <li>Hathaway, R. J. (1985). A constrained formulation of maximum-likelihood estimation for normal mixture distributions. <em>Annals of Statistics</em>, 13(2), 795–800.</li>
-  <li>Jin, C., Zhang, Y., Balakrishnan, S., Wainwright, M. J., Jordan, M. I. (2016). Local maxima in the likelihood of Gaussian mixture models. <em>NeurIPS</em>.</li>
-  <li>Louis, T. A. (1982). Finding the observed information matrix when using the EM algorithm. <em>JRSS B</em>, 44(2), 226–233.</li>
+  <li>Azzalini, A., Bowman, A. W. (1990). A look at some data on the Old Faithful geyser. <em>Journal of the Royal Statistical Society, Series C</em>, 39(3), 357–365. <a href="https://doi.org/10.2307/2347385">doi:10.2307/2347385</a></li>
+  <li>Balakrishnan, S., Wainwright, M. J., Yu, B. (2017). Statistical guarantees for the EM algorithm: from population to sample-based analysis. <em>Annals of Statistics</em>, 45(1), 77–120. <a href="https://doi.org/10.1214/16-AOS1435">doi:10.1214/16-AOS1435</a></li>
+  <li>Benaglia, T., Chauveau, D., Hunter, D. R., Young, D. S. (2009). mixtools: an R package for analyzing finite mixture models. <em>Journal of Statistical Software</em>, 32(6), 1–29. <a href="https://doi.org/10.18637/jss.v032.i06">doi:10.18637/jss.v032.i06</a></li>
+  <li>Biernacki, C., Celeux, G., Govaert, G. (2000). Assessing a mixture model for clustering with the integrated completed likelihood. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 22(7), 719–725. <a href="https://doi.org/10.1109/34.865189">doi:10.1109/34.865189</a></li>
+  <li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine Learning</em>, ch. 9. Springer.</li>
+  <li>Boyles, R. A. (1983). On the convergence of the EM algorithm. <em>Journal of the Royal Statistical Society, Series B</em>, 45(1), 47–50. <a href="https://doi.org/10.1111/j.2517-6161.1983.tb01229.x">doi:10.1111/j.2517-6161.1983.tb01229.x</a></li>
+  <li>Centers for Disease Control and Prevention, National Center for Health Statistics. <em>NHANES 2017–March 2020 Pre-pandemic Data</em>: Body Measures (P_BMX), Demographics (P_DEMO). https://wwwn.cdc.gov/nchs/nhanes/</li>
+  <li>Chen, J. (1995). Optimal rate of convergence for finite mixture models. <em>Annals of Statistics</em>, 23(1), 221–233. <a href="https://doi.org/10.1214/aos/1176324464">doi:10.1214/aos/1176324464</a></li>
+  <li>Dempster, A. P., Laird, N. M., Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. <em>Journal of the Royal Statistical Society, Series B</em>, 39(1), 1–38. <a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">doi:10.1111/j.2517-6161.1977.tb01600.x</a></li>
+  <li>Dwivedi, R., Ho, N., Khamaru, K., Wainwright, M. J., Jordan, M. I., Yu, B. (2020). Singularity, misspecification and the convergence rate of EM. <em>Annals of Statistics</em>, 48(6), 3161–3182. <a href="https://doi.org/10.1214/19-AOS1924">doi:10.1214/19-AOS1924</a></li>
+  <li>Fraley, C., Raftery, A. E. (2002). Model-based clustering, discriminant analysis, and density estimation. <em>Journal of the American Statistical Association</em>, 97(458), 611–631. <a href="https://doi.org/10.1198/016214502760047131">doi:10.1198/016214502760047131</a></li>
+  <li>Gorman, K. B., Williams, T. D., Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus <em>Pygoscelis</em>). <em>PLoS ONE</em>, 9(3), e90081. <a href="https://doi.org/10.1371/journal.pone.0090081">doi:10.1371/journal.pone.0090081</a></li>
+  <li>Harris, C. R. et al. (2020). Array programming with NumPy. <em>Nature</em>, 585, 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a></li>
+  <li>Hathaway, R. J. (1985). A constrained formulation of maximum-likelihood estimation for normal mixture distributions. <em>Annals of Statistics</em>, 13(2), 795–800. <a href="https://doi.org/10.1214/aos/1176349557">doi:10.1214/aos/1176349557</a></li>
+  <li>Heinrich, P., Kahn, J. (2018). Strong identifiability and optimal minimax rates for finite mixture estimation. <em>Annals of Statistics</em>, 46(6A), 2844–2870. <a href="https://doi.org/10.1214/17-AOS1641">doi:10.1214/17-AOS1641</a></li>
+  <li>Horst, A. M., Hill, A. P., Gorman, K. B. (2020). <em>palmerpenguins: Palmer Archipelago (Antarctica) penguin data</em>. R package version 0.1.0. <a href="https://doi.org/10.5281/zenodo.3960218">doi:10.5281/zenodo.3960218</a></li>
+  <li>Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. <em>Computing in Science &amp; Engineering</em>, 9(3), 90–95. <a href="https://doi.org/10.1109/MCSE.2007.55">doi:10.1109/MCSE.2007.55</a></li>
+  <li>Jin, C., Zhang, Y., Balakrishnan, S., Wainwright, M. J., Jordan, M. I. (2016). Local maxima in the likelihood of Gaussian mixture models: structural results and algorithmic consequences. <em>Advances in Neural Information Processing Systems</em> 29. arXiv:1609.00978.</li>
+  <li>Kiefer, J., Wolfowitz, J. (1956). Consistency of the maximum likelihood estimator in the presence of infinitely many incidental parameters. <em>Annals of Mathematical Statistics</em>, 27(4), 887–906. <a href="https://doi.org/10.1214/aoms/1177728066">doi:10.1214/aoms/1177728066</a></li>
+  <li>Louis, T. A. (1982). Finding the observed information matrix when using the EM algorithm. <em>Journal of the Royal Statistical Society, Series B</em>, 44(2), 226–233. <a href="https://doi.org/10.1111/j.2517-6161.1982.tb01203.x">doi:10.1111/j.2517-6161.1982.tb01203.x</a></li>
+  <li>McLachlan, G. J. (1987). On bootstrapping the likelihood ratio test statistic for the number of components in a normal mixture. <em>Journal of the Royal Statistical Society, Series C</em>, 36(3), 318–324. <a href="https://doi.org/10.2307/2347790">doi:10.2307/2347790</a></li>
   <li>McLachlan, G. J., Krishnan, T. (2008). <em>The EM Algorithm and Extensions</em>, 2nd ed. Wiley.</li>
   <li>McLachlan, G. J., Peel, D. (2000). <em>Finite Mixture Models</em>. Wiley.</li>
-  <li>Pearson, K. (1894). Contributions to the mathematical theory of evolution. <em>Phil. Trans. R. Soc. A</em>, 185, 71–110.</li>
-  <li>Schilling, M. F., Watkins, A. E., Watkins, W. (2002). Is human height bimodal? <em>The American Statistician</em>, 56(3), 223–229.</li>
+  <li>Meng, X.-L., Rubin, D. B. (1991). Using EM to obtain asymptotic variance-covariance matrices: the SEM algorithm. <em>Journal of the American Statistical Association</em>, 86(416), 899–909. <a href="https://doi.org/10.1080/01621459.1991.10475130">doi:10.1080/01621459.1991.10475130</a></li>
+  <li>Neal, R. M., Hinton, G. E. (1998). A view of the EM algorithm that justifies incremental, sparse, and other variants. In M. I. Jordan (ed.), <em>Learning in Graphical Models</em>, 355–368. Springer. <a href="https://doi.org/10.1007/978-94-011-5014-9_12">doi:10.1007/978-94-011-5014-9_12</a></li>
+  <li>Pearson, K. (1894). Contributions to the mathematical theory of evolution. <em>Philosophical Transactions of the Royal Society of London A</em>, 185, 71–110. <a href="https://doi.org/10.1098/rsta.1894.0003">doi:10.1098/rsta.1894.0003</a></li>
+  <li>Postman, M., Huchra, J. P., Geller, M. J. (1986). Probes of large-scale structure in the Corona Borealis region. <em>Astronomical Journal</em>, 92, 1238–1247. <a href="https://doi.org/10.1086/114257">doi:10.1086/114257</a></li>
+  <li>Redner, R. A., Walker, H. F. (1984). Mixture densities, maximum likelihood and the EM algorithm. <em>SIAM Review</em>, 26(2), 195–239. <a href="https://doi.org/10.1137/1026034">doi:10.1137/1026034</a></li>
+  <li>Roeder, K. (1990). Density estimation with confidence sets exemplified by superclusters and voids in the galaxies. <em>Journal of the American Statistical Association</em>, 85(411), 617–624. <a href="https://doi.org/10.1080/01621459.1990.10474918">doi:10.1080/01621459.1990.10474918</a></li>
+  <li>Schilling, M. F., Watkins, A. E., Watkins, W. (2002). Is human height bimodal? <em>The American Statistician</em>, 56(3), 223–229. <a href="https://doi.org/10.1198/00031300265">doi:10.1198/00031300265</a></li>
+  <li>Schwarz, G. (1978). Estimating the dimension of a model. <em>Annals of Statistics</em>, 6(2), 461–464. <a href="https://doi.org/10.1214/aos/1176344136">doi:10.1214/aos/1176344136</a></li>
+  <li>Scrucca, L., Fop, M., Murphy, T. B., Raftery, A. E. (2016). mclust 5: clustering, classification and density estimation using Gaussian finite mixture models. <em>The R Journal</em>, 8(1), 289–317. <a href="https://doi.org/10.32614/RJ-2016-021">doi:10.32614/RJ-2016-021</a></li>
+  <li>Teicher, H. (1963). Identifiability of finite mixtures. <em>Annals of Mathematical Statistics</em>, 34(4), 1265–1269. <a href="https://doi.org/10.1214/aoms/1177703862">doi:10.1214/aoms/1177703862</a></li>
+  <li>Varadhan, R., Roland, C. (2008). Simple and globally convergent methods for accelerating the convergence of any EM algorithm. <em>Scandinavian Journal of Statistics</em>, 35(2), 335–353. <a href="https://doi.org/10.1111/j.1467-9469.2007.00585.x">doi:10.1111/j.1467-9469.2007.00585.x</a></li>
+  <li>Virtanen, P. et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17, 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
   <li>Wasserman, L. (2004). <em>All of Statistics</em>. Springer.</li>
-  <li>White, H. (1982). Maximum likelihood estimation of misspecified models. <em>Econometrica</em>, 50(1), 1–25.</li>
-  <li>Wu, C. F. J. (1983). On the convergence properties of the EM algorithm. <em>Annals of Statistics</em>, 11(1), 95–103.</li>
-  <li>Xu, J., Hsu, D., Maleki, A. (2016). Global analysis of Expectation Maximization for mixtures of two Gaussians. <em>NeurIPS</em>.</li>
-  <li>Xu, L., Jordan, M. I. (1996). On convergence properties of the EM algorithm for Gaussian mixtures. <em>Neural Computation</em>, 8(1), 129–151.</li>
+  <li>White, H. (1982). Maximum likelihood estimation of misspecified models. <em>Econometrica</em>, 50(1), 1–25. <a href="https://doi.org/10.2307/1912526">doi:10.2307/1912526</a></li>
+  <li>Wu, C. F. J. (1983). On the convergence properties of the EM algorithm. <em>Annals of Statistics</em>, 11(1), 95–103. <a href="https://doi.org/10.1214/aos/1176346060">doi:10.1214/aos/1176346060</a></li>
+  <li>Xu, J., Hsu, D., Maleki, A. (2016). Global analysis of Expectation Maximization for mixtures of two Gaussians. <em>Advances in Neural Information Processing Systems</em> 29. arXiv:1608.07630.</li>
+  <li>Xu, L., Jordan, M. I. (1996). On convergence properties of the EM algorithm for Gaussian mixtures. <em>Neural Computation</em>, 8(1), 129–151. <a href="https://doi.org/10.1162/neco.1996.8.1.129">doi:10.1162/neco.1996.8.1.129</a></li>
 </ol>
-<aside class="todo"><span class="h">Ստուգել</span>Գրականության բոլոր տվյալները (հատոր, էջեր) ստուգել բնօրինակներով։</aside>
 </section>
 
 </article>

@@ -22,55 +22,65 @@ window.PROJECT = {
   phases: [
     {
       title: "Պլան և գրականություն",
-      text: "Կարդում ենք հիմնական հոդվածները և որոշում, թե ինչ ենք ապացուցում, ինչ ենք միայն նշում։",
+      text: "Կարդացինք հիմնական հոդվածները, ստուգեցինք 40 աղբյուր և որոշեցինք, թե ինչ ենք ապացուցում, ինչ ենք միայն ձևակերպում։",
       tasks: [
         { t: "Թեմայի բաժանում 3 հարցի", owner: null, status: "done" },
         { t: "Աշխատանքային կայք, հոդվածի և սլայդների ձևանմուշ", owner: "garegin", status: "done" },
-        { t: "Dempster–Laird–Rubin (1977), Wu (1983)", owner: null, status: "todo" },
-        { t: "White (1982), սխալ մոդելներ", owner: null, status: "todo" },
-        { t: "Jin et al. (2016), Dwivedi et al. (2020)", owner: null, status: "todo" },
-        { t: "Ստուգել Պիրսոնի (1894) պատմությունը և տվյալները", owner: null, status: "todo" }
+        { t: "Dempster–Laird–Rubin (1977), Wu (1983), Boyles (1983)", owner: "garegin", status: "done" },
+        { t: "White (1982), սխալ մոդելներ", owner: "garegin", status: "done" },
+        { t: "Jin et al. (2016), Dwivedi et al. (2020), Chen (1995) և դրա ուղղումը", owner: "garegin", status: "done" },
+        { t: "Պիրսոնի (1894) պատմությունը և տվյալները", owner: "garegin", status: "done" },
+        { t: "Գրականության ցանկ. 40 աղբյուր, հատորներն ու DOI-ները ստուգված", owner: "garegin", status: "done" },
+        { t: "Որոշում. ինչ ենք ապացուցում, ինչ ենք միայն ձևակերպում", owner: "garegin", status: "done" },
+        { t: "Պլանը համեմատել թեմայի պահանջների հետ", owner: "garegin", status: "done" }
       ]
     },
     {
       title: "Տեսություն",
-      text: "Հոդվածի 2–5 բաժինները. մոդելը, EM-ի աճը, զուգամիտությունը, ճշգրտությունը, սխալ մոդելը։",
+      text: "Հոդվածի 2–6 բաժինները. մոդելը, EM-ի աճը, զուգամիտությունը, ճշգրտությունը, սխալ մոդելը։",
       tasks: [
         { t: "Մոդել և EM-ի բանաձևերի դուրսբերում", owner: null, status: "doing" },
         { t: "Ապացույց. ճշմարտանմանությունը չի նվազում", owner: null, status: "doing" },
+        { t: "M-քայլի դուրսբերում (հավելված)", owner: null, status: "todo" },
         { t: "Wu-ի թեորեմ, ստացիոնար կետեր, անշարժ կետի օրինակ", owner: null, status: "todo" },
         { t: "Զուգամիտության արագություն և բացակայող ինֆորմացիա", owner: null, status: "todo" },
+        { t: "Ցենզուրացված տվյալներ. արագությունը (n − r)/n է", owner: null, status: "todo" },
+        { t: "Արագացում. Aitken, SQUAREM", owner: null, status: "todo" },
         { t: "Նույնականացելիություն, անսահմանափակ ճշմարտանմանություն", owner: null, status: "todo" },
-        { t: "Սխալ մոդել. KL պրոյեկցիա, սենդվիչ դիսպերսիա", owner: null, status: "todo" }
+        { t: "Սխալ մոդել. KL պրոյեկցիա, սենդվիչ դիսպերսիա", owner: null, status: "todo" },
+        { t: "Ավելորդ բաղադրիչ. θ ← θ − θ³ և n^(−1/4)", owner: null, status: "todo" },
+        { t: "Բաղադրիչների քանակ. BIC, ICL, LRT-ի խնդիրը", owner: null, status: "todo" }
       ]
     },
     {
       title: "Սիմուլյացիաներ",
-      text: "EM-ը զրոյից, հետո վեց փորձ, որոնցում իրական պատասխանը հայտնի է։",
+      text: "EM-ը զրոյից, հետո յոթ փորձ, որոնցում իրական պատասխանը հայտնի է։",
       tasks: [
         { t: "EM-ը զրոյից (Python, NumPy)", owner: null, status: "doing" },
-        { t: "Համեմատություն պատրաստի փաթեթի հետ", owner: null, status: "todo" },
-        { t: "Փորձ 1. բաժանվածություն և արագություն", owner: null, status: "todo" },
-        { t: "Փորձ 2. սկզբնարժեքավորում և լոկալ մաքսիմումներ", owner: null, status: "todo" },
+        { t: "Համեմատություն mclust-ի և mixtools-ի հետ (R)", owner: null, status: "todo" },
+        { t: "Փորձ 1. բաժանվածություն, արագություն, SQUAREM", owner: null, status: "todo" },
+        { t: "Փորձ 2. սկզբնակետ, լոկալ մաքսիմումներ, պիտակներ", owner: null, status: "todo" },
         { t: "Փորձ 3. σ → 0 փլուզում", owner: null, status: "todo" },
         { t: "Փորձ 4. ավելորդ բաղադրիչ", owner: null, status: "todo" },
         { t: "Փորձ 5. սխալ մոդել", owner: null, status: "todo" },
-        { t: "Փորձ 6. վստահության միջակայքերի ծածկույթ", owner: null, status: "todo" }
+        { t: "Փորձ 6. վստահության միջակայքերի ծածկույթ", owner: null, status: "todo" },
+        { t: "Փորձ 7. ցենզուրացված տվյալներ", owner: null, status: "todo" }
       ]
     },
     {
       title: "Իրական տվյալներ",
-      text: "Չորս օրինակ, որոնցից յուրաքանչյուրը ցույց է տալիս մեկ երևույթ։",
+      text: "Հինգ օրինակ, որոնցից յուրաքանչյուրը ցույց է տալիս մեկ երևույթ։",
       tasks: [
-        { t: "Մարդկանց հասակ. խառնուրդ առանց երկու գագաթի", owner: null, status: "todo" },
+        { t: "Պիրսոնի խեցգետինները. EM, մոմենտներ, մեկ թեք բաշխում", owner: null, status: "doing" },
+        { t: "Մարդկանց հասակ (NHANES). խառնուրդ առանց երկու գագաթի", owner: null, status: "todo" },
         { t: "Old Faithful գեյզեր", owner: null, status: "todo" },
         { t: "Գալակտիկաների արագություններ. քանի՞ բաղադրիչ", owner: null, status: "todo" },
-        { t: "Պինգվիններ. թաքցված տեսակներ", owner: null, status: "todo" }
+        { t: "Պինգվիններ. մոդելային կլաստերավորում", owner: null, status: "todo" }
       ]
     },
     {
       title: "Հոդված և ներկայացում",
-      text: "Գրում ենք, խմբագրում իրար բաժինները, փորձում ենք ներկայացումը։",
+      text: "Գրում ենք, խմբագրում ենք իրար բաժինները, փորձում ենք ներկայացումը։",
       tasks: [
         { t: "Հոդվածի սևագիր", owner: null, status: "todo" },
         { t: "Սլայդներ", owner: null, status: "todo" },

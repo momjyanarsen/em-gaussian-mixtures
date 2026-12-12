@@ -90,6 +90,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 
 .refs { font-size: 9.5pt; line-height: 1.5; padding-left: 1.6em; }
 .refs li { margin-bottom: 1.5mm; }
+.refs a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
 
 .draft-flag {
   position: fixed; right: 14px; bottom: 14px; z-index: 3;
