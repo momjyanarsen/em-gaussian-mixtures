@@ -6,7 +6,7 @@ body {
   background: #E3E8EA;
   color: var(--ink);
   font-family: var(--serif);
-  line-height: 1.6;
+  line-height: 1.55;
   font-variant-numeric: oldstyle-nums proportional-nums;
   hyphens: manual;
   -webkit-font-smoothing: antialiased;
@@ -127,10 +127,11 @@ figcaption b { color: var(--ink); font-weight: 600; }
   .draft-flag { display: none; }
   h2.sec { break-after: avoid; }
   h3 { break-after: avoid; }
-  .env, .algo, .todo { break-inside: avoid; }
+  .env-thm, .env-def, .algo, .todo { break-inside: avoid; }
   /* keep a result on the same page as the start of its proof */
   .env:has(+ .proof), h3:has(+ .env) { break-after: avoid; }
   .proof > p:first-child { break-before: avoid; }
+  .appendix, #refs { break-before: page; }
   a { color: inherit; text-decoration: none; }
 }
 
