@@ -41,9 +41,9 @@
     const side = el("div", { class: "emd-side" });
     const status = el("p", { class: "emd-status", "aria-live": "polite" });
     const traceWrap = el("figure", { class: "emd-trace" });
-    const trace = el("canvas", { role: "img", "aria-label": "Լոգ-ճշմարտանմանությունը ըստ իտերացիաների" });
+    const trace = el("canvas", { role: "img", "aria-label": "Լոգ-ճշմարտանմանությունն ըստ իտերացիաների" });
     traceWrap.appendChild(trace);
-    traceWrap.appendChild(el("figcaption", {}, "Լոգ-ճշմարտանմանությունը ըստ իտերացիաների. այն երբեք չի նվազում։"));
+    traceWrap.appendChild(el("figcaption", {}, "Լոգ-ճշմարտանմանությունն ըստ իտերացիաների. այն երբեք չի նվազում։"));
     side.appendChild(status);
     side.appendChild(traceWrap);
 

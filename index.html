@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ե՞րբ է EM ալգորիթմը աշխատում</title>
+<title>Ե՞րբ է EM ալգորիթմն աշխատում</title>
 <meta name="description" content="Կիրառական վիճակագրության պրոյեկտ. EM ալգորիթմի զուգամիտությունը, ճշգրտությունը և սխալ մոդելը Գաուսյան խառնուրդներում։ Պլան, առաջընթաց, հոդվածի և ներկայացման նախադիտում։">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 C8 26 8 8 12 8 S16 22 18 22 S22 12 25 12 S28 26 30 26' fill='none' stroke='%2317222B' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/tokens.css">
@@ -38,7 +38,7 @@
     <div class="wrap">
       <div class="hero-head">
         <div>
-          <h1 class="display" id="overview-h">Ե՞րբ է EM ալգորիթմը աշխատում</h1>
+          <h1 class="display" id="overview-h">Ե՞րբ է EM ալգորիթմն աշխատում</h1>
           <p class="sub">Զուգամիտություն, ճշգրտություն և մոդելի սխալ ընտրություն Գաուսյան խառնուրդներում</p>
         </div>
         <dl class="meta">
@@ -82,11 +82,11 @@
         <div class="question">
           <h3>Զուգամիտություն</h3>
           <p class="ask">Կանգ առնո՞ւմ է EM-ը, որտե՞ղ և ինչքա՞ն արագ։</p>
-          <p class="how">Ճշմարտանմանությունը երբեք չի նվազում (Ենսեն), բայց սահմանը կարող է լինել լոկալ մաքսիմում կամ թամբակետ (Wu, 1983)։ Արագությունը կախված է նրանից, թե ինֆորմացիայի որ մասն է թաքնված։</p>
+          <p class="how">Ճշմարտանմանությունն երբեք չի նվազում (Ենսեն), բայց սահմանը կարող է լինել լոկալ մաքսիմում կամ թամբակետ (Wu, 1983)։ Արագությունը կախված է նրանից, թե ինֆորմացիայի որ մասն է թաքնված։</p>
         </div>
         <div class="question">
           <h3>Ճշգրտություն</h3>
-          <p class="ask">Եթե մոդելը ճիշտ է, ինչքա՞ն մոտ է պատասխանը իրականին։</p>
+          <p class="ask">Եթե մոդելը ճիշտ է, ինչքա՞ն մոտ է պատասխանն իրականին։</p>
           <p class="how">MLE-ի ասիմպտոտիկ նորմալություն, Ֆիշերի ինֆորմացիա, ստանդարտ սխալներ։ Պիտակների փոխատեղում և անսահմանափակ ճշմարտանմանություն (σ → 0)։</p>
         </div>
         <div class="question">
@@ -111,7 +111,7 @@
               <tr><td>4</td><td>Ավելորդ բաղադրիչ</td><td>n = 100-ից 100 000</td><td>Սխալի թեքությունը log-log գրաֆիկում</td></tr>
               <tr><td>5</td><td>Սխալ մոդել</td><td>t, skew-normal, lognormal խառնուրդներ</td><td>Ինչ է գտնում EM-ը, BIC-ի K-ն, ARI</td></tr>
               <tr><td>6</td><td>Վստահության միջակայքեր</td><td>Ճիշտ և սխալ մոդել</td><td>95% CI-ի ծածկույթ. Louis, բութստրեպ, սենդվիչ</td></tr>
-              <tr><td>7</td><td>Ցենզուրացված տվյալներ</td><td>Ցենզուրացվածների բաժինը, 10%-ից 90%</td><td>Չափված արագությունը և տեսական (n − r)/n-ը</td></tr>
+              <tr><td>7</td><td>Ցենզուրացված տվյալներ</td><td>Ցենզուրացվածների բաժինը, 10%-ից 90%</td><td>Չափված արագությունն և տեսական (n − r)/n-ը</td></tr>
             </tbody>
           </table>
           <p class="note">Բոլոր փորձերում ֆիքսում ենք seed-ը, կրկնում ենք 500 անգամ և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ Մեր EM-ը համեմատում ենք R-ի <code>mclust</code> և <code>mixtools</code> փաթեթների հետ։</p>
@@ -120,8 +120,8 @@
           <h3>Իրական տվյալներ</h3>
           <ul class="datasets">
             <li><b>Պիրսոնի խեցգետինները, 1894</b><span>Առաջին խառնուրդը պատմության մեջ։ Ճշմարտանմանությունը գրեթե հարթ է, EM-ին պետք է մոտ 2000 իտերացիա, և մեկ թեք բաշխումն էլ է համապատասխանում տվյալներին։ Տվյալներն արդեն <code>data/</code>-ում են։</span></li>
-            <li><b>Մարդկանց հասակ</b><span>NHANES 2017–2020։ Տղամարդկանց և կանանց խառնուրդը մեկ գագաթ ունի։ Թաքցնում ենք սեռը և ստուգում, թե EM-ը կգտնի՞ այն։</span></li>
-            <li><b>Old Faithful գեյզեր</b><span>Հստակ երկու խումբ, որտեղ EM-ը աշխատում է արագ և վստահ։</span></li>
+            <li><b>Մարդկանց հասակ</b><span>NHANES 2017–2020։ Տղամարդկանց և կանանց խառնուրդը մեկ գագաթ ունի։ Թաքցնում ենք սեռն և ստուգում, թե EM-ը կգտնի՞ այն։</span></li>
+            <li><b>Old Faithful գեյզեր</b><span>Հստակ երկու խումբ, որտեղ EM-ն աշխատում է արագ և վստահ։</span></li>
             <li><b>Գալակտիկաների արագություններ</b><span>82 գալակտիկա։ Տարբեր հեղինակներ գտել են 3-ից 7 բաղադրիչ. քանի՞սն է ճիշտ։</span></li>
             <li><b>Պինգվիններ</b><span>Տեսակները թաքցված են, իսկ չափումները ճիշտ նորմալ չեն։ Մոդելային կլաստերավորում և թեթև սխալ մոդել։</span></li>
           </ul>
@@ -131,7 +131,7 @@
       <h3 class="req-h">Թեմայի պահանջները (T-08) և որտեղ են դրանք</h3>
       <ul class="reqs">
         <li><b>Թերի տվյալներ, թաքնված փոփոխականներ, E և M քայլեր, Q ֆունկցիա</b><span>§2</span></li>
-        <li><b>Ինչու ճշմարտանմանությունը չի նվազում (Ենսենի անհավասարություն)</b><span>§3, Թեորեմ 1</span></li>
+        <li><b>Ինչու ճշմարտանմանությունը չի նվազում (Ենսենի անհավասարություն)</b><span>§3, Թեորեմ 3.1</span></li>
         <li><b>Զուգամիտություն ստացիոնար կետերին, սկզբնակետի դերը</b><span>§3, §5, Փորձ 2</span></li>
         <li><b>Գաուսյան խառնուրդներ որպես հիմնական օրինակ</b><span>§2–8</span></li>
         <li><b>Ցենզուրացված տվյալների օրինակ</b><span>§4, Փորձ 7</span></li>
@@ -150,15 +150,15 @@
     <div class="wrap">
       <div class="block-head">
         <h2 class="display" id="literature-h">Գրականություն</h2>
-        <p>Ամեն աղբյուրի կողքին գրված է, թե ինչ է այն ասում և որտեղ ենք այն օգտագործում հոդվածում։ Հատորները, էջերը և DOI-ները ստուգված են բնօրինակ գրառումներով։</p>
+        <p>Ամեն աղբյուրի կողքին գրված է, թե ինչ է այն ասում և որտեղ ենք այն օգտագործում հոդվածում։ Հատորները, էջերն և DOI-ները ստուգված են բնօրինակ գրառումներով։</p>
       </div>
 
       <div class="lit-legend" aria-label="Պիտակների իմաստը">
         <p><span class="tag tag-prove">Ապացուցում ենք</span>Հոդվածում տալիս ենք ապացույցը կամ դուրսբերումը։</p>
-        <p><span class="tag tag-state">Ձևակերպում ենք</span>Ձևակերպում ենք արդյունքը, բացատրում ենք իմաստը և ստուգում ենք սիմուլյացիայով։</p>
+        <p><span class="tag tag-state">Ձևակերպում ենք</span>Ձևակերպում ենք արդյունքը, բացատրում ենք իմաստն և ստուգում ենք սիմուլյացիայով։</p>
         <p><span class="tag tag-book">Ընդհանուր</span>Գիրք կամ ակնարկ, որից վերցնում ենք նշանակումներ և օրինակներ։</p>
         <p><span class="tag tag-data">Տվյալներ</span>Տվյալների աղբյուր։</p>
-        <p><span class="tag tag-soft">Ծրագիր</span>Ծրագիր, որը օգտագործում ենք կամ որի հետ համեմատում ենք։</p>
+        <p><span class="tag tag-soft">Ծրագիր</span>Ծրագիր, որն օգտագործում ենք կամ որի հետ համեմատում ենք։</p>
       </div>
 
       <h3 class="lit-h">Ինչ ենք ապացուցում, ինչ ենք միայն ձևակերպում</h3>
@@ -171,7 +171,7 @@
             <tr><td>M-քայլի բանաձևերը Գաուսյան խառնուրդի համար</td><td>Bishop 2006</td><td>Դուրսբերում Լագրանժի բազմապատկիչով</td><td>Հավելված</td></tr>
             <tr><td>Նույնական բաղադրիչներով կետը EM-ի անշարժ կետ է</td><td>Wu 1983</td><td>Լրիվ ապացույց և պարզ օրինակ</td><td>§3</td></tr>
             <tr><td>Ցենզուրացված էքսպոնենցիալ տվյալներ. EM-ի արագությունը ճիշտ հավասար է ցենզուրացված դիտարկումների բաժնին՝ (n − r)/n</td><td>DLR 1977, McLachlan &amp; Krishnan 2008</td><td>Լրիվ ապացույց, ճշգրիտ բանաձևեր</td><td>§4, Փորձ 7</td></tr>
-            <tr><td>Հավասար կշիռներով և դիսպերսիաներով խառնուրդը երկու գագաթ ունի միայն այն դեպքում, երբ Δ &gt; 2σ</td><td>Schilling et al. 2002</td><td>Լրիվ ապացույց</td><td>§1, Նկար 1</td></tr>
+            <tr><td>Հավասար կշիռներով և դիսպերսիաներով խառնուրդն երկու գագաթ ունի միայն այն դեպքում, երբ Δ &gt; 2σ</td><td>Schilling et al. 2002</td><td>Լրիվ ապացույց</td><td>§1, Նկար 1</td></tr>
             <tr><td>Ճշմարտանմանությունը սահմանափակ չէ. μ₁ = x₁, σ₁ → 0</td><td>Kiefer &amp; Wolfowitz 1956</td><td>Կարճ ապացույց</td><td>§5, Փորձ 3</td></tr>
             <tr><td>Սխալ մոդելում MLE-ն զուգամիտում է KL-ով ամենամոտ պարամետրին</td><td>White 1982</td><td>Ապացույցի ուրվագիծ մեծ թվերի օրենքով</td><td>§6</td></tr>
             <tr><td>Սենդվիչ դիսպերսիա A⁻¹BA⁻¹</td><td>White 1982</td><td>Դուրսբերում Թեյլորի վերլուծությամբ</td><td>§6, Փորձ 6</td></tr>
@@ -179,7 +179,7 @@
             <tr class="grp"><th scope="rowgroup" colspan="4">Ձևակերպում ենք և ստուգում ենք սիմուլյացիայով</th></tr>
             <tr><td>Սահմանային կետերը ստացիոնար կետեր են (պայմաններով)</td><td>Wu 1983, Boyles 1983</td><td>Թեորեմ առանց ապացույցի</td><td>§3</td></tr>
             <tr><td>Լոկալ արագությունը բացակայող ինֆորմացիայի մատրիցն է</td><td>DLR 1977, Meng &amp; Rubin 1991</td><td>Բանաձև և ինտուիցիա</td><td>§4, Փորձ 1</td></tr>
-            <tr><td>EM-ը որպես գրադիենտի քայլ, համեմատություն Նյուտոնի հետ</td><td>Xu &amp; Jordan 1996</td><td>Բանաձև և ինտուիցիա</td><td>§4</td></tr>
+            <tr><td>EM-ն որպես գրադիենտի քայլ, համեմատություն Նյուտոնի հետ</td><td>Xu &amp; Jordan 1996</td><td>Բանաձև և ինտուիցիա</td><td>§4</td></tr>
             <tr><td>Արագացում SQUAREM-ով</td><td>Varadhan &amp; Roland 2008</td><td>Ալգորիթմ, իրականացում</td><td>§4, Փորձ 1</td></tr>
             <tr><td>Նույնականացելիություն մինչև պիտակների տեղափոխություն</td><td>Teicher 1963</td><td>Թեորեմ առանց ապացույցի</td><td>§5, Փորձ 2</td></tr>
             <tr><td>MLE-ի ասիմպտոտիկ նորմալություն, ստանդարտ սխալներ</td><td>Wasserman 2004, Louis 1982</td><td>Թեորեմ, Louis-ի բանաձև</td><td>§5, Փորձ 6</td></tr>
@@ -188,7 +188,7 @@
             <tr><td>K = 2. EM-ը գրեթե ցանկացած սկզբից գտնում է գլոբալ մաքսիմումը</td><td>Xu, Hsu, Maleki 2016</td><td>Թեորեմ առանց ապացույցի</td><td>§5, Փորձ 2</td></tr>
             <tr><td>K ≥ 3. վատ լոկալ մաքսիմումներ կան նույնիսկ լավ բաժանված բաղադրիչների դեպքում</td><td>Jin et al. 2016</td><td>Թեորեմ առանց ապացույցի</td><td>§5, Փորձ 2</td></tr>
             <tr><td>n<sup>−1/4</sup>-ը լավագույն արագությունն է, երբ բաղադրիչների քանակը հայտնի չէ</td><td>Chen 1995, Heinrich &amp; Kahn 2018</td><td>Թեորեմ, ուղղման հետ միասին</td><td>§6, Փորձ 4</td></tr>
-            <tr><td>Բաղադրիչների քանակի LRT-ն χ² բաշխում չունի</td><td>McLachlan 1987</td><td>Պատճառը և բութստրեպ</td><td>§6</td></tr>
+            <tr><td>Բաղադրիչների քանակի LRT-ն χ² բաշխում չունի</td><td>McLachlan 1987</td><td>Պատճառն և բութստրեպ</td><td>§6</td></tr>
             <tr><td>Բաղադրիչների քանակի ընտրություն BIC-ով և ICL-ով</td><td>Schwarz 1978, Biernacki et al. 2000</td><td>Սահմանում և կիրառում</td><td>§6, §8</td></tr>
           </tbody>
         </table>
@@ -199,27 +199,27 @@
         <ol class="sources">
           <li><span class="yr">1977</span><div>
             <p class="cite"><b>Dempster, Laird, Rubin.</b> Maximum likelihood from incomplete data via the EM algorithm. <i>JRSS B</i> 39(1), 1–38. <a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">DOI</a></p>
-            <p>EM-ի ընդհանուր ձևակերպումը. Q ֆունկցիա, E և M քայլեր, ապացույց, որ ճշմարտանմանությունը չի նվազում, և արագության բանաձևը բացակայող ինֆորմացիայի միջոցով։ Զուգամիտության ապացույցում սխալ կար, որը հետո ցույց տվեցին և ուղղեցին Boyles-ը և Wu-ն։</p>
-            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§2–4. Թեորեմ 1-ը և արագության բանաձևը։</p></div></li>
+            <p>EM-ի ընդհանուր ձևակերպումը. Q ֆունկցիա, E և M քայլեր, ապացույց, որ ճշմարտանմանությունը չի նվազում, և արագության բանաձևը բացակայող ինֆորմացիայի միջոցով։ Զուգամիտության ապացույցում սխալ կար, որը հետո ցույց տվեցին և ուղղեցին Boyles-ն և Wu-ն։</p>
+            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§2–4. Թեորեմ 3.1-ն և արագության բանաձևը։</p></div></li>
           <li><span class="yr">1983</span><div>
             <p class="cite"><b>Wu.</b> On the convergence properties of the EM algorithm. <i>Annals of Statistics</i> 11(1), 95–103. <a href="https://doi.org/10.1214/aos/1176346060">DOI</a></p>
             <p>Պայմաններ, որոնց դեպքում EM-ի բոլոր սահմանային կետերը ստացիոնար են։ Եթե ստացիոնար կետը միակն է, EM-ը զուգամիտում է MLE-ին։ Սահմանը կարող է լինել նաև լոկալ մաքսիմում կամ թամբակետ։</p>
             <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§3. Թեորեմը տալիս ենք առանց ապացույցի։ Նույնական բաղադրիչների օրինակով ցույց ենք տալիս, որ սահմանը կարող է թամբակետ լինել։</p></div></li>
           <li><span class="yr">1983</span><div>
             <p class="cite"><b>Boyles.</b> On the convergence of the EM algorithm. <i>JRSS B</i> 45(1), 47–50. <a href="https://doi.org/10.1111/j.2517-6161.1983.tb01229.x">DOI</a></p>
-            <p>Օրինակ, որտեղ ճշմարտանմանությունը աճում է, բայց EM-ի հաջորդականությունը չի զուգամիտում մեկ կետի։ Ցույց է տալիս DLR-ի ապացույցի բացը։</p>
+            <p>Օրինակ, որտեղ ճշմարտանմանությունն աճում է, բայց EM-ի հաջորդականությունը չի զուգամիտում մեկ կետի։ Ցույց է տալիս DLR-ի ապացույցի բացը։</p>
             <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§3, մեկ նախադասությամբ։</p></div></li>
           <li><span class="yr">1998</span><div>
             <p class="cite"><b>Neal, Hinton.</b> A view of the EM algorithm that justifies incremental, sparse, and other variants. <i>Learning in Graphical Models</i>, 355–368. <a href="https://doi.org/10.1007/978-94-011-5014-9_12">DOI</a></p>
             <p>EM-ը մեկ ֆունկցիայի՝ F(q, θ)-ի հերթական մաքսիմիզացիան է. E-քայլը մաքսիմիզացնում է ըստ q-ի, M-քայլը՝ ըստ θ-ի։</p>
-            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§3. Թեորեմ 1-ի ապացույցը գրված է հենց այս տեսանկյունից։</p></div></li>
+            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§3. Թեորեմ 3.1-ի ապացույցը գրված է հենց այս տեսանկյունից։</p></div></li>
           <li><span class="yr">2008</span><div>
             <p class="cite"><b>McLachlan, Krishnan.</b> <i>The EM Algorithm and Extensions</i>, 2nd ed. Wiley.</p>
             <p>EM-ի հիմնական գիրքը. ցենզուրացված տվյալներ, ստանդարտ սխալներ, արագացումներ, շատ օրինակներ։</p>
-            <p class="use"><span class="tag tag-book">Ընդհանուր</span>§2–5. Ցենզուրացված տվյալների օրինակը և նշանակումները։</p></div></li>
+            <p class="use"><span class="tag tag-book">Ընդհանուր</span>§2–5. Ցենզուրացված տվյալների օրինակն և նշանակումները։</p></div></li>
           <li><span class="yr">1984</span><div>
             <p class="cite"><b>Redner, Walker.</b> Mixture densities, maximum likelihood and the EM algorithm. <i>SIAM Review</i> 26(2), 195–239. <a href="https://doi.org/10.1137/1026034">DOI</a></p>
-            <p>Խառնուրդների MLE-ի և EM-ի մեծ ակնարկ։ Հեղինակները նշում են, որ EM-ի զուգամիտությունը գծային է և դանդաղ, բայց ճշմարտանմանությունը արագ է մոտենում իր սահմանին։</p>
+            <p>Խառնուրդների MLE-ի և EM-ի մեծ ակնարկ։ Հեղինակները նշում են, որ EM-ի զուգամիտությունը գծային է և դանդաղ, բայց ճշմարտանմանությունն արագ է մոտենում իր սահմանին։</p>
             <p class="use"><span class="tag tag-book">Ընդհանուր</span>§4–5։</p></div></li>
           <li><span class="yr">2006</span><div>
             <p class="cite"><b>Bishop.</b> <i>Pattern Recognition and Machine Learning</i>, գլուխ 9. Springer.</p>
@@ -245,8 +245,8 @@
             <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§4–5, Փորձ 6։</p></div></li>
           <li><span class="yr">1982</span><div>
             <p class="cite"><b>Louis.</b> Finding the observed information matrix when using the EM algorithm. <i>JRSS B</i> 44(2), 226–233. <a href="https://doi.org/10.1111/j.2517-6161.1982.tb01203.x">DOI</a></p>
-            <p>Դիտարկված ինֆորմացիան արտահայտվում է ամբողջական տվյալների մեծություններով։ Այդպես ստանդարտ սխալներն ստանում ենք առանց երկրորդ ածանցյալները ուղիղ հաշվելու։</p>
-            <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§5, Փորձ 6. Բանաձևը իրականացնում ենք։</p></div></li>
+            <p>Դիտարկված ինֆորմացիան արտահայտվում է ամբողջական տվյալների մեծություններով։ Այդպես ստանդարտ սխալներն ստանում ենք առանց երկրորդ ածանցյալներն ուղիղ հաշվելու։</p>
+            <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§5, Փորձ 6. Բանաձևն իրականացնում ենք։</p></div></li>
           <li><span class="yr">2008</span><div>
             <p class="cite"><b>Varadhan, Roland.</b> Simple and globally convergent methods for accelerating the convergence of any EM algorithm. <i>Scandinavian Journal of Statistics</i> 35(2), 335–353. <a href="https://doi.org/10.1111/j.1467-9469.2007.00585.x">DOI</a></p>
             <p>SQUAREM. Պարզ արագացում, որին պետք է միայն EM-ի քայլը։ Ամենաշատն օգնում է, երբ բացակայող ինֆորմացիան մեծ է, այսինքն՝ հենց այնտեղ, որտեղ EM-ը դանդաղ է։</p>
@@ -271,7 +271,7 @@
             <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§5, Փորձ 3. EM սահմանափակումով և առանց դրա։</p></div></li>
           <li><span class="yr">2017</span><div>
             <p class="cite"><b>Balakrishnan, Wainwright, Yu.</b> Statistical guarantees for the EM algorithm: from population to sample-based analysis. <i>Annals of Statistics</i> 45(1), 77–120. <a href="https://doi.org/10.1214/16-AOS1435">DOI</a></p>
-            <p>Իրական պարամետրի շուրջ կա գունդ, որտեղ «անվերջ տվյալներով» EM-ը սեղմող արտապատկերում է։ Եթե սկզբնակետը այդ գնդում է, EM-ը գծային արագությամբ հասնում է n<sup>−1/2</sup> կարգի վիճակագրական սխալի։</p>
+            <p>Իրական պարամետրի շուրջ կա գունդ, որտեղ «անվերջ տվյալներով» EM-ը սեղմող արտապատկերում է։ Եթե սկզբնակետն այդ գնդում է, EM-ը գծային արագությամբ հասնում է n<sup>−1/2</sup> կարգի վիճակագրական սխալի։</p>
             <p class="use"><span class="tag tag-state">Ձևակերպում ենք</span>§5։</p></div></li>
           <li><span class="yr">2016</span><div>
             <p class="cite"><b>Xu, Hsu, Maleki.</b> Global analysis of Expectation Maximization for mixtures of two Gaussians. <i>NeurIPS</i> 29. <a href="https://arxiv.org/abs/1608.07630">arXiv</a></p>
@@ -289,12 +289,12 @@
         <ol class="sources">
           <li><span class="yr">1982</span><div>
             <p class="cite"><b>White.</b> Maximum likelihood estimation of misspecified models. <i>Econometrica</i> 50(1), 1–25. <a href="https://doi.org/10.2307/1912526">DOI</a></p>
-            <p>Եթե մոդելը սխալ է, MLE-ն զուգամիտում է այն պարամետրին, որի դեպքում KL հեռավորությունը իրական բաշխումից ամենափոքրն է։ Դիսպերսիան այլևս I⁻¹ չէ, այլ սենդվիչ՝ A⁻¹BA⁻¹։</p>
+            <p>Եթե մոդելը սխալ է, MLE-ն զուգամիտում է այն պարամետրին, որի դեպքում KL հեռավորությունն իրական բաշխումից ամենափոքրն է։ Դիսպերսիան այլևս I⁻¹ չէ, այլ սենդվիչ՝ A⁻¹BA⁻¹։</p>
             <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§6. Ուրվագիծ մեծ թվերի օրենքով և սենդվիչի դուրսբերում։ Փորձեր 5–6։</p></div></li>
           <li><span class="yr">2020</span><div>
             <p class="cite"><b>Dwivedi, Ho, Khamaru, Wainwright, Jordan, Yu.</b> Singularity, misspecification and the convergence rate of EM. <i>Annals of Statistics</i> 48(6), 3161–3182. <a href="https://doi.org/10.1214/19-AOS1924">DOI</a></p>
-            <p>Երբ մոդելում ավելորդ բաղադրիչ կա, EM-ը դանդաղում է։ Սիմետրիկ օրինակում սխալը n<sup>−1/4</sup> կարգի է, իսկ իտերացիաների քանակը աճում է n-ի հետ։</p>
-            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§6, Փորձ 4. Պարզ օրինակով դուրս ենք բերում θ ← θ − θ³ քայլը և n<sup>−1/4</sup>-ը։</p></div></li>
+            <p>Երբ մոդելում ավելորդ բաղադրիչ կա, EM-ը դանդաղում է։ Սիմետրիկ օրինակում սխալը n<sup>−1/4</sup> կարգի է, իսկ իտերացիաների քանակն աճում է n-ի հետ։</p>
+            <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§6, Փորձ 4. Պարզ օրինակով դուրս ենք բերում θ ← θ − θ³ քայլն և n<sup>−1/4</sup>-ը։</p></div></li>
           <li><span class="yr">1995</span><div>
             <p class="cite"><b>Chen.</b> Optimal rate of convergence for finite mixture models. <i>Annals of Statistics</i> 23(1), 221–233. <a href="https://doi.org/10.1214/aos/1176324464">DOI</a></p>
             <p>Երբ բաղադրիչների քանակը հայտնի է, խառնուրդը գնահատվում է n<sup>−1/2</sup> արագությամբ։ Երբ հայտնի է միայն վերին սահմանը, լավագույն արագությունը n<sup>−1/4</sup> է։</p>
@@ -346,11 +346,11 @@
           <li><span class="yr">1894</span><div>
             <p class="cite"><b>Pearson.</b> Contributions to the mathematical theory of evolution. <i>Phil. Trans. R. Soc. A</i> 185, 71–110. <a href="https://doi.org/10.1098/rsta.1894.0003">DOI</a></p>
             <p>Ուելդոնի 1000 խեցգետինը Նեապոլից. ճակատի լայնության և մարմնի երկարության հարաբերությունը։ Պիրսոնը մոմենտների մեթոդով հասավ իններորդ աստիճանի հավասարման և ստացավ երկու լուծում՝ 41.45% / 58.55% և 53.28% / 46.72%։ Ընտրեց առաջինը, որովհետև այն ավելի լավ էր համապատասխանում վեցերորդ մոմենտին։</p>
-            <p>Մենք նույն տվյալների վրա աշխատեցրինք EM-ը։ Արդյունքը՝ 43% / 57%, միջինները 0.634 և 0.657։ Ճշմարտանմանությունը այնքան հարթ է, որ 200 իտերացիայից հետո տարբեր սկզբնակետերից կշիռը դեռ 37%-ից 45% է, և զուգամիտելու համար պետք է մոտ 2000 իտերացիա։ Macdonald-ի MIX ծրագրի օրինակներում նշված է, որ մեկ թեք Weibull բաշխումն էլ է ընդունելի համապատասխանում տվյալներին։ Սա պետք է ինքներս ստուգենք։</p>
+            <p>Մենք նույն տվյալների վրա աշխատեցրինք EM-ը։ Արդյունքը՝ 43% / 57%, միջինները 0.634 և 0.657։ Ճշմարտանմանությունն այնքան հարթ է, որ 200 իտերացիայից հետո տարբեր սկզբնակետերից կշիռը դեռ 37%-ից 45% է, և զուգամիտելու համար պետք է մոտ 2000 իտերացիա։ Macdonald-ի MIX ծրագրի օրինակներում նշված է, որ մեկ թեք Weibull բաշխումն էլ է ընդունելի համապատասխանում տվյալներին։ Սա պետք է ինքներս ստուգենք։</p>
             <p class="use"><span class="tag tag-data">Տվյալներ</span>§1, §8. <code>data/pearson_crabs.csv</code> (29 խումբ, R-ի MixtureInf փաթեթից)։</p></div></li>
           <li><span class="yr">2002</span><div>
             <p class="cite"><b>Schilling, Watkins, Watkins.</b> Is human height bimodal? <i>The American Statistician</i> 56(3), 223–229. <a href="https://doi.org/10.1198/00031300265">DOI</a></p>
-            <p>Երկու հավասար կշռով և հավասար դիսպերսիայով նորմալ բաշխումների խառնուրդը երկու գագաթ ունի միայն այն դեպքում, երբ միջինների տարբերությունը 2σ-ից մեծ է։ Տղամարդկանց և կանանց հասակների համար այս պայմանը չի կատարվում։</p>
+            <p>Երկու հավասար կշռով և հավասար դիսպերսիայով նորմալ բաշխումների խառնուրդն երկու գագաթ ունի միայն այն դեպքում, երբ միջինների տարբերությունը 2σ-ից մեծ է։ Տղամարդկանց և կանանց հասակների համար այս պայմանը չի կատարվում։</p>
             <p class="use"><span class="tag tag-prove">Ապացուցում ենք</span>§1–2, Նկար 1։</p></div></li>
           <li><span class="yr">2020</span><div>
             <p class="cite"><b>CDC / NCHS.</b> NHANES 2017–March 2020 Pre-pandemic Data: Body Measures (P_BMX), Demographics (P_DEMO). <a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.htm">CDC</a></p>
@@ -358,7 +358,7 @@
             <p class="use"><span class="tag tag-data">Տվյալներ</span>§8։</p></div></li>
           <li><span class="yr">1990</span><div>
             <p class="cite"><b>Azzalini, Bowman.</b> A look at some data on the Old Faithful geyser. <i>JRSS C</i> 39(3), 357–365. <a href="https://doi.org/10.2307/2347385">DOI</a></p>
-            <p>Old Faithful գեյզերի ժայթքումների տևողությունները և դրանց միջև ընդմիջումները։ R-ում՝ <code>faithful</code> (272 դիտարկում) և <code>MASS::geyser</code> (299)։</p>
+            <p>Old Faithful գեյզերի ժայթքումների տևողություններն և դրանց միջև ընդմիջումները։ R-ում՝ <code>faithful</code> (272 դիտարկում) և <code>MASS::geyser</code> (299)։</p>
             <p class="use"><span class="tag tag-data">Տվյալներ</span>§8։</p></div></li>
           <li><span class="yr">1986</span><div>
             <p class="cite"><b>Postman, Huchra, Geller.</b> Probes of large-scale structure in the Corona Borealis region. <i>Astronomical Journal</i> 92, 1238–1247. <a href="https://doi.org/10.1086/114257">DOI</a> <b>Roeder</b> (1990). Density estimation with confidence sets exemplified by superclusters and voids in the galaxies. <i>JASA</i> 85(411), 617–624. <a href="https://doi.org/10.1080/01621459.1990.10474918">DOI</a></p>
@@ -378,7 +378,7 @@
     <div class="wrap">
       <div class="block-head">
         <h2 class="display" id="progress-h">Առաջընթաց</h2>
-        <p>Տվյալները գալիս են <code>assets/progress.js</code> ֆայլից։ Փոխեք առաջադրանքի կարգավիճակը այնտեղ, և էջը կթարմանա։</p>
+        <p>Տվյալները գալիս են <code>assets/progress.js</code> ֆայլից։ Փոխեք առաջադրանքի կարգավիճակն այնտեղ, և էջը կթարմանա։</p>
       </div>
       <div class="overall">
         <p class="overall-num display" id="overall-num"></p>
@@ -442,7 +442,7 @@
 <footer>
   <div class="wrap">
     <p>Կիրառական վիճակագրության պրոյեկտ, ԵՊՀ ASDS, 2026։</p>
-    <p>Կոդը և տեքստերը <a href="https://github.com/papyan03/em-gaussian-mixtures">GitHub-ում</a>։</p>
+    <p>Կոդն և տեքստերը <a href="https://github.com/papyan03/em-gaussian-mixtures">GitHub-ում</a>։</p>
   </div>
 </footer>
 

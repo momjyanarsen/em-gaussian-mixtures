@@ -65,13 +65,27 @@ em { font-style: italic; }
 .katex { font-size: 1.05em; }
 .katex-display { margin: 3mm 0 4mm; overflow-x: auto; overflow-y: hidden; }
 
-/* theorem-like blocks */
-.thm, .algo { margin: 4mm 0 5mm; padding: 3.5mm 4.5mm; border-left: 3px solid var(--ink); background: #F4F7F8; }
-.thm .h, .algo .h { font-family: var(--sans); font-weight: 600; font-size: 10pt; display: block; margin-bottom: 1mm; }
-.thm p:last-child, .algo ol { margin-bottom: 0; }
-.proof { margin: 0 0 4mm; }
-.proof .h { font-style: italic; }
-.qed { float: right; }
+/* numbered blocks, run-in heads as in a math text:
+   theorem, proposition, lemma, corollary: shaded box (results)
+   definition: blue rule (new words)
+   example, remark: no box (reading aids) */
+.env { margin: 4mm 0 5mm; }
+.env > p:last-child, .env > .katex-display:last-child { margin-bottom: 0; }
+.env-h { font-family: var(--sans); font-weight: 700; font-size: .92em; margin-right: .15em; }
+.env-t { font-family: var(--sans); font-size: .92em; color: var(--muted); margin-right: .3em; }
+.env-thm { padding: 3.5mm 4.5mm; border-left: 3px solid var(--ink); background: #F4F7F8; }
+.env-def { padding: 1mm 0 1mm 4.5mm; border-left: 3px solid var(--c1); }
+.env-ex, .env-rem { padding: 0; }
+.env-rem .env-h, .env-ex .env-h { font-weight: 600; }
+.env-rem > p { color: #2E3B45; }
+
+.algo { margin: 4mm 0 5mm; padding: 3.5mm 4.5mm; border-left: 3px solid var(--ink); background: #F4F7F8; }
+.algo .h { font-family: var(--sans); font-weight: 600; font-size: 10pt; display: block; margin-bottom: 1mm; }
+.algo ol { margin-bottom: 0; }
+.proof { margin: -1mm 0 5mm; }
+.proof .h { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: .92em; margin-right: .15em; }
+.proof i { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: .92em; color: var(--muted); }
+.qed { float: right; margin-left: 1em; }
 
 figure { margin: 5mm 0 6mm; break-inside: avoid; }
 figure img { width: 100%; display: block; }
@@ -113,6 +127,9 @@ figcaption b { color: var(--ink); font-weight: 600; }
   .draft-flag { display: none; }
   h2.sec { break-after: avoid; }
   h3 { break-after: avoid; }
-  .thm, .algo, .todo { break-inside: avoid; }
+  .env, .algo, .todo { break-inside: avoid; }
+  /* keep a result on the same page as the start of its proof */
+  .env:has(+ .proof), h3:has(+ .env) { break-after: avoid; }
+  .proof > p:first-child { break-before: avoid; }
   a { color: inherit; text-decoration: none; }
 }

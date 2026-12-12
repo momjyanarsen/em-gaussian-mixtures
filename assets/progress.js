@@ -29,7 +29,7 @@ window.PROJECT = {
         { t: "Dempster–Laird–Rubin (1977), Wu (1983), Boyles (1983)", owner: "garegin", status: "done" },
         { t: "White (1982), սխալ մոդելներ", owner: "garegin", status: "done" },
         { t: "Jin et al. (2016), Dwivedi et al. (2020), Chen (1995) և դրա ուղղումը", owner: "garegin", status: "done" },
-        { t: "Պիրսոնի (1894) պատմությունը և տվյալները", owner: "garegin", status: "done" },
+        { t: "Պիրսոնի (1894) պատմությունն և տվյալները", owner: "garegin", status: "done" },
         { t: "Գրականության ցանկ. 40 աղբյուր, հատորներն ու DOI-ները ստուգված", owner: "garegin", status: "done" },
         { t: "Որոշում. ինչ ենք ապացուցում, ինչ ենք միայն ձևակերպում", owner: "garegin", status: "done" },
         { t: "Պլանը համեմատել թեմայի պահանջների հետ", owner: "garegin", status: "done" }
@@ -94,7 +94,7 @@ window.PROJECT = {
   paper: [
     { title: "Ներածություն", status: "doing" },
     { title: "Գաուսյան խառնուրդներ և EM ալգորիթմ", status: "doing" },
-    { title: "Ինչու է EM-ը աշխատում", status: "doing" },
+    { title: "Ինչո՞ւ է EM-ն աշխատում", status: "doing" },
     { title: "Զուգամիտության արագություն", status: "todo" },
     { title: "Ճշգրտություն և նույնականացելիություն", status: "todo" },
     { title: "Սխալ մոդել", status: "todo" },
@@ -105,7 +105,7 @@ window.PROJECT = {
   slides: [
     { title: "Վերնագիր և հարց", status: "doing" },
     { title: "Ի՞նչ է խառնուրդը", status: "doing" },
-    { title: "EM-ը երկու քայլով", status: "doing" },
+    { title: "EM-ն երկու քայլով", status: "doing" },
     { title: "Կենդանի ցուցադրություն", status: "done" },
     { title: "Արդյունքներ", status: "todo" },
     { title: "Եզրակացություն", status: "todo" }

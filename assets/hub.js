@@ -28,7 +28,7 @@
   const pct = Math.round((100 * (nDone + 0.5 * nDoing)) / nAll);
   $("#overall-num").innerHTML = `${pct}<small>%</small>`;
   $("#overall-text").textContent =
-    `${nAll} առաջադրանքից ${nDone}-ը արված է, ${nDoing}-ը ընթացքում է։ Ընթացքում եղածը հաշվում ենք կեսով։`;
+    `${nAll} առաջադրանքից ${nDone}-ն արված է, ${nDoing}-ն ընթացքում է։ Ընթացքում եղածը հաշվում ենք կեսով։`;
   const track = $("#track");
   track.setAttribute("aria-label", `Առաջընթաց ${pct} տոկոս`);
   track.innerHTML = all
@@ -67,7 +67,7 @@
   // ---- shortcuts on the overview ----
   $("#sc-progress").textContent = `${pct}% արված, ${nAll - nDone - nDoing} առաջադրանք սպասում է`;
   const ready = (items) => items.filter((t) => t.status === "done").length;
-  $("#sc-paper").textContent = `${P.paper.length} բաժնից ${ready(P.paper)}-ը պատրաստ է, ${P.paper.filter((t) => t.status === "doing").length}-ը ընթացքում`;
+  $("#sc-paper").textContent = `${P.paper.length} բաժնից ${ready(P.paper)}-ը պատրաստ է, ${P.paper.filter((t) => t.status === "doing").length}-ն ընթացքում`;
   $("#sc-slides").textContent = `${P.slides.length} սլայդից ${ready(P.slides)}-ը պատրաստ է`;
 
   // ---- views: one section visible at a time, chosen by the URL hash ----
@@ -83,7 +83,7 @@
     });
     // load a preview only when its view is opened for the first time
     view.querySelectorAll("iframe[data-src]").forEach((f) => { f.src = f.dataset.src; f.removeAttribute("data-src"); });
-    document.title = (view.id === "overview" ? "" : view.querySelector("h2").textContent + ". ") + "Ե՞րբ է EM ալգորիթմը աշխատում";
+    document.title = (view.id === "overview" ? "" : view.querySelector("h2").textContent + ". ") + "Ե՞րբ է EM ալգորիթմն աշխատում";
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", () => {
