@@ -133,3 +133,6 @@ figcaption b { color: var(--ink); font-weight: 600; }
   .proof > p:first-child { break-before: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* an inline formula and its suffix (θ-ն, x_i-ի) never split across lines */
+.nw { white-space: nowrap; }

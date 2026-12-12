@@ -29,6 +29,7 @@ def use():
         "axes.titleweight": "semibold",
         "legend.frameon": False,
         "svg.fonttype": "none",
+        "mathtext.fontset": "dejavusans",  # log-axis labels and symbols such as θ
         "savefig.bbox": "tight",
         "savefig.dpi": 200,
     })
