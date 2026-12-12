@@ -13,7 +13,7 @@ window.PROJECT = {
   /* Dates are announced in class. Fill them in when known (YYYY-MM-DD). */
   milestones: [
     { title: "Թեմայի ընտրություն", date: null, done: true },
-    { title: "Առաջարկ դասախոսին", date: null, done: false },
+    { title: "Առաջարկ դասախոսին", date: null, done: true },
     { title: "Սևագիր", date: null, done: false },
     { title: "Վերջնական հոդված", date: null, done: false },
     { title: "Ներկայացում (15 + 5 րոպե)", date: null, done: false }
