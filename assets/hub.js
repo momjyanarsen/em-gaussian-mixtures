@@ -55,6 +55,7 @@
 
   // ---- deliverable status under previews ----
   const statusList = (title, items) => {
+    // status of the paper sections / slides, shown next to the preview
     const d = items.filter((t) => t.status === "done").length;
     return `<div class="board"><h3>${title}<small>${d} / ${items.length} պատրաստ</small></h3><ul class="tasks">` +
       items.map((t) => `<li><span>${esc(t.title)}</span><span class="st st-${t.status}">${LABEL[t.status]}</span></li>`).join("") +
@@ -63,42 +64,33 @@
   $("#paper-status").innerHTML = statusList("Հոդվածի բաժինները", P.paper);
   $("#slides-status").innerHTML = statusList("Սլայդները", P.slides);
 
-  // ---- tabs (WAI-ARIA tabs pattern) ----
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  function select(tab, focus) {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t));
-    t.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        const j = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-        select(tabs[j], true);
-        e.preventDefault();
-      }
-    });
-  });
-  document.querySelectorAll("a[data-tab]").forEach((a) =>
-    a.addEventListener("click", () => select(document.getElementById("tab-" + a.dataset.tab)))
-  );
+  // ---- shortcuts on the overview ----
+  $("#sc-progress").textContent = `${pct}% արված, ${nAll - nDone - nDoing} առաջադրանք սպասում է`;
+  const ready = (items) => items.filter((t) => t.status === "done").length;
+  $("#sc-paper").textContent = `${P.paper.length} բաժնից ${ready(P.paper)}-ը պատրաստ է, ${P.paper.filter((t) => t.status === "doing").length}-ը ընթացքում`;
+  $("#sc-slides").textContent = `${P.slides.length} սլայդից ${ready(P.slides)}-ը պատրաստ է`;
 
-  // ---- current section in the top bar ----
-  const links = [...document.querySelectorAll('.bar nav a[href^="#"]:not([data-tab="slides"])')];
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["plan", "progress", "preview"].forEach((id) => io.observe(document.getElementById(id)));
+  // ---- views: one section visible at a time, chosen by the URL hash ----
+  const views = [...document.querySelectorAll("main > .view")];
+  const navLinks = [...document.querySelectorAll(".bar nav a")];
+  function route() {
+    const id = location.hash.slice(1);
+    const view = views.find((v) => v.id === id) || views[0];
+    views.forEach((v) => (v.hidden = v !== view));
+    navLinks.forEach((a) => {
+      if (a.getAttribute("href") === "#" + view.id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    // load a preview only when its view is opened for the first time
+    view.querySelectorAll("iframe[data-src]").forEach((f) => { f.src = f.dataset.src; f.removeAttribute("data-src"); });
+    document.title = (view.id === "overview" ? "" : view.querySelector("h2").textContent + ". ") + "Ե՞րբ է EM ալգորիթմը աշխատում";
+    window.scrollTo(0, 0);
   }
+  window.addEventListener("hashchange", () => {
+    route();
+    document.getElementById("main").focus({ preventScroll: true });
+  });
+  route();
 
   // ---- EM demo ----
   window.EMDemo.mount(document.getElementById("em-demo"), { n: 500, delta: 2.5 });

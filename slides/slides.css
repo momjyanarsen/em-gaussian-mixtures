@@ -4,8 +4,8 @@ html, body { margin: 0; height: 100%; background: #0F171E; overflow: hidden; }
 body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--c1); outline-offset: 3px; }
 
-.viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-.stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+.viewport { position: fixed; inset: 0; overflow: hidden; }
+.stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform-origin: center center; transform: translate(-50%, -50%); }
 .slide {
   position: absolute; inset: 0;
   background: var(--paper);
@@ -30,7 +30,7 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 
 /* title slide */
 .slide--title { padding: 72px 80px; }
-.slide--title h1 { margin: auto 0 0; font-size: 132px; color: var(--ink); }
+.slide--title h1 { margin: auto 0 0; font-size: 96px; color: var(--ink); }
 .slide--title .sub { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 26px 0 0; max-width: 24em; }
 .slide--title .rule { display: flex; height: 6px; margin: 40px 0 26px; }
 .slide--title .rule span:first-child { flex: 4; background: var(--c1); }
@@ -104,7 +104,7 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 @media print {
   html, body { height: auto; overflow: visible; background: #fff; }
   .viewport { position: static; display: block; }
-  .stage { transform: none !important; width: 1280px; height: auto; }
+  .stage { transform: none !important; position: static; width: 1280px; height: auto; }
   .slide { position: relative; display: flex !important; width: 1280px; height: 720px; break-after: page; }
   .chrome, .progress { display: none; }
   .screen-only { display: none !important; }

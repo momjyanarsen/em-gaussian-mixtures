@@ -14,38 +14,37 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top">
+    <a class="brand" href="#overview">
       <svg width="28" height="20" viewBox="0 0 32 22" aria-hidden="true"><path d="M1 20 C7 20 7 3 11 3 S15 15 17 15 S21 7 24 7 S27 20 31 20" fill="none" stroke="#17222B" stroke-width="2.4"/></svg>
       EM և խառնուրդներ
     </a>
-    <nav aria-label="Էջի բաժիններ">
+    <nav aria-label="Կայքի բաժիններ">
       <ul>
+        <li><a href="#overview">Ակնարկ</a></li>
         <li><a href="#plan">Պլան</a></li>
         <li><a href="#progress">Առաջընթաց</a></li>
-        <li><a href="#preview" data-tab="paper">Հոդված</a></li>
-        <li><a href="#preview" data-tab="slides">Ներկայացում</a></li>
+        <li><a href="#paper">Հոդված</a></li>
+        <li><a href="#slides">Ներկայացում</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero" id="top">
+<main id="main" tabindex="-1">
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="view" id="overview" aria-labelledby="overview-h">
     <div class="wrap">
       <div class="hero-head">
         <div>
-          <h1 class="display"><span class="q">Ե՞րբ է EM</span><span class="q">ալգորիթմը</span><span class="q">աշխատում</span></h1>
+          <h1 class="display" id="overview-h">Ե՞րբ է EM ալգորիթմը աշխատում</h1>
           <p class="sub">Զուգամիտություն, ճշգրտություն և մոդելի սխալ ընտրություն Գաուսյան խառնուրդներում</p>
         </div>
         <dl class="meta">
-          <dt>Թիմ</dt>
-          <dd id="team-list">Արսեն Մոմջյան, Գարեգին Պապյան, Կարեն Մարգարյան</dd>
-          <dt>Դասընթաց</dt>
-          <dd>Կիրառական վիճակագրություն, ASDS, ԵՊՀ, 2026 աշուն</dd>
-          <dt>Դասախոս</dt>
-          <dd>Միքայել Պողոսյան</dd>
-          <dt>Թարմացվել է</dt>
-          <dd id="updated">2026-12-12</dd>
+          <div><dt>Թիմ</dt><dd id="team-list">Արսեն Մոմջյան, Գարեգին Պապյան, Կարեն Մարգարյան</dd></div>
+          <div><dt>Դասընթաց</dt><dd>Կիրառական վիճակագրություն, ASDS, ԵՊՀ, 2026 աշուն</dd></div>
+          <div><dt>Դասախոս</dt><dd>Միքայել Պողոսյան</dd></div>
+          <div><dt>Թարմացվել է</dt><dd id="updated">2026-12-12</dd></div>
         </dl>
       </div>
 
@@ -60,11 +59,18 @@
         </ul>
         <p class="demo-note">Ներքևի գծիկները տվյալների կետերն են։ Դրանց գույնը ցույց է տալիս, թե որ բաղադրիչին է կետը պատկանում ալգորիթմի կարծիքով (E-քայլ)։ Փոքրացրեք կենտրոնների հեռավորությունը մինչև 1σ և տեսեք, թե ինչքան ավելի շատ իտերացիա է պետք։ Սա մեր առաջին հարցն է։</p>
       </div>
+
+      <div class="shortcuts">
+        <a href="#plan"><b>Պլան</b><span>Երեք հարց, աշխատանքի փուլեր, փորձեր և տվյալներ</span></a>
+        <a href="#progress"><b>Առաջընթաց</b><span id="sc-progress">Ինչ է արված և ինչ է մնացել</span></a>
+        <a href="#paper"><b>Հոդված</b><span id="sc-paper">Ընթացիկ տարբերակը A4 էջերով</span></a>
+        <a href="#slides"><b>Ներկայացում</b><span id="sc-slides">Սլայդները 16:9 ձևաչափով</span></a>
+      </div>
     </div>
   </section>
 
   <!-- ===================== PLAN ===================== -->
-  <section class="block" id="plan" aria-labelledby="plan-h">
+  <section class="view" id="plan" aria-labelledby="plan-h" hidden>
     <div class="wrap">
       <div class="block-head">
         <h2 class="display" id="plan-h">Պլան</h2>
@@ -121,7 +127,7 @@
   </section>
 
   <!-- ===================== PROGRESS ===================== -->
-  <section class="block" id="progress" aria-labelledby="progress-h">
+  <section class="view" id="progress" aria-labelledby="progress-h" hidden>
     <div class="wrap">
       <div class="block-head">
         <h2 class="display" id="progress-h">Առաջընթաց</h2>
@@ -145,36 +151,42 @@
     </div>
   </section>
 
-  <!-- ===================== PREVIEW ===================== -->
-  <section class="block" id="preview" aria-labelledby="preview-h">
+  <!-- ===================== PAPER ===================== -->
+  <section class="view" id="paper" aria-labelledby="paper-h" hidden>
     <div class="wrap">
-      <div class="block-head">
-        <h2 class="display" id="preview-h">Նախադիտում</h2>
-        <p>Հոդվածի և ներկայացման ընթացիկ տարբերակները։ Ինչ որ փոխվում է ֆայլերում, անմիջապես երևում է այստեղ։</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Նախադիտում">
-        <button class="tab" role="tab" id="tab-paper" aria-controls="panel-paper" aria-selected="true">Հոդված</button>
-        <button class="tab" role="tab" id="tab-slides" aria-controls="panel-slides" aria-selected="false" tabindex="-1">Ներկայացում</button>
-      </div>
-
-      <div role="tabpanel" id="panel-paper" aria-labelledby="tab-paper">
-        <div class="panel-tools">
+      <div class="view-head">
+        <div>
+          <h2 class="display" id="paper-h">Հոդված</h2>
           <p>A4 էջեր, 12–15 էջ հիմնական տեքստ։ Գծանշված բլոկները դեռ գրելու ենք։</p>
+        </div>
+        <div class="tools">
           <a class="btn btn-link" href="paper/index.html" target="_blank" rel="noopener">Բացել առանձին</a>
           <a class="btn btn-link" href="paper/paper.pdf" download>Ներբեռնել PDF</a>
         </div>
-        <iframe class="frame frame--paper" src="paper/index.html" title="Հոդվածի նախադիտում" loading="lazy"></iframe>
-        <div class="status-cols" id="paper-status"></div>
       </div>
+      <div class="preview-grid">
+        <iframe class="frame frame--paper" data-src="paper/index.html" title="Հոդվածի նախադիտում"></iframe>
+        <div id="paper-status"></div>
+      </div>
+    </div>
+  </section>
 
-      <div role="tabpanel" id="panel-slides" aria-labelledby="tab-slides" hidden>
-        <div class="panel-tools">
+  <!-- ===================== SLIDES ===================== -->
+  <section class="view" id="slides" aria-labelledby="slides-h" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div>
+          <h2 class="display" id="slides-h">Ներկայացում</h2>
           <p>16:9 սլայդներ։ Սեղմեք շրջանակի վրա և օգտագործեք ← → ստեղները։ F ստեղնը բացում է ամբողջ էկրանով։</p>
+        </div>
+        <div class="tools">
           <a class="btn btn-link" href="slides/index.html" target="_blank" rel="noopener">Բացել առանձին</a>
           <a class="btn btn-link" href="slides/slides.pdf" download>Ներբեռնել PDF</a>
         </div>
-        <iframe class="frame frame--slides" src="slides/index.html" title="Ներկայացման նախադիտում" loading="lazy"></iframe>
-        <div class="status-cols" id="slides-status"></div>
+      </div>
+      <div class="preview-grid">
+        <iframe class="frame frame--slides" data-src="slides/index.html" title="Ներկայացման նախադիտում"></iframe>
+        <div id="slides-status"></div>
       </div>
     </div>
   </section>

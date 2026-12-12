@@ -10,7 +10,7 @@
 
   function fit() {
     const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    stage.style.transform = `scale(${s})`;
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
   }
 
   function show(n) {
