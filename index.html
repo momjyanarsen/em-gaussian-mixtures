@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ե՞րբ է EM ալգորիթմը աշխատում</title>
+<meta name="description" content="Կիրառական վիճակագրության պրոյեկտ. EM ալգորիթմի զուգամիտությունը, ճշգրտությունը և սխալ մոդելը Գաուսյան խառնուրդներում։ Պլան, առաջընթաց, հոդվածի և ներկայացման նախադիտում։">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 C8 26 8 8 12 8 S16 22 18 22 S22 12 25 12 S28 26 30 26' fill='none' stroke='%2317222B' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="28" height="20" viewBox="0 0 32 22" aria-hidden="true"><path d="M1 20 C7 20 7 3 11 3 S15 15 17 15 S21 7 24 7 S27 20 31 20" fill="none" stroke="#17222B" stroke-width="2.4"/></svg>
+      EM և խառնուրդներ
+    </a>
+    <nav aria-label="Էջի բաժիններ">
+      <ul>
+        <li><a href="#plan">Պլան</a></li>
+        <li><a href="#progress">Առաջընթաց</a></li>
+        <li><a href="#preview" data-tab="paper">Հոդված</a></li>
+        <li><a href="#preview" data-tab="slides">Ներկայացում</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <h1 class="display"><span class="q">Ե՞րբ է EM</span><span class="q">ալգորիթմը</span><span class="q">աշխատում</span></h1>
+          <p class="sub">Զուգամիտություն, ճշգրտություն և մոդելի սխալ ընտրություն Գաուսյան խառնուրդներում</p>
+        </div>
+        <dl class="meta">
+          <dt>Թիմ</dt>
+          <dd id="team-list">Արսեն Մոմջյան, Գարեգին Պապյան, Կարեն Մարգարյան</dd>
+          <dt>Դասընթաց</dt>
+          <dd>Կիրառական վիճակագրություն, ASDS, ԵՊՀ, 2026 աշուն</dd>
+          <dt>Դասախոս</dt>
+          <dd>Միքայել Պողոսյան</dd>
+          <dt>Թարմացվել է</dt>
+          <dd id="updated">2026-12-12</dd>
+        </dl>
+      </div>
+
+      <div class="demo">
+        <div id="em-demo"></div>
+        <ul class="legend" aria-label="Գրաֆիկի նշաններ">
+          <li><i class="l-hist"></i>Տվյալներ (500 կետ)</li>
+          <li><i class="l-c1"></i>Առաջին բաղադրիչ</li>
+          <li><i class="l-c2"></i>Երկրորդ բաղադրիչ</li>
+          <li><i class="l-mix"></i>EM-ի գտած խառնուրդը</li>
+          <li><i class="l-true"></i>Իրական խառնուրդը</li>
+        </ul>
+        <p class="demo-note">Ներքևի գծիկները տվյալների կետերն են։ Դրանց գույնը ցույց է տալիս, թե որ բաղադրիչին է կետը պատկանում ալգորիթմի կարծիքով (E-քայլ)։ Փոքրացրեք կենտրոնների հեռավորությունը մինչև 1σ և տեսեք, թե ինչքան ավելի շատ իտերացիա է պետք։ Սա մեր առաջին հարցն է։</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAN ===================== -->
+  <section class="block" id="plan" aria-labelledby="plan-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="display" id="plan-h">Պլան</h2>
+        <p>Վերնագրի հարցը բաժանում ենք երեքի։ Ամեն մեկին տալիս ենք տեսական պատասխան, ստուգում ենք սիմուլյացիայով, հետո ցույց ենք տալիս իրական տվյալների վրա։</p>
+      </div>
+
+      <div class="questions">
+        <div class="question">
+          <h3>Զուգամիտություն</h3>
+          <p class="ask">Կանգ առնո՞ւմ է EM-ը, որտե՞ղ և ինչքա՞ն արագ։</p>
+          <p class="how">Ճշմարտանմանությունը երբեք չի նվազում (Ենսեն), բայց սահմանը կարող է լինել լոկալ մաքսիմում կամ թամբակետ (Wu, 1983)։ Արագությունը կախված է նրանից, թե ինֆորմացիայի որ մասն է թաքնված։</p>
+        </div>
+        <div class="question">
+          <h3>Ճշգրտություն</h3>
+          <p class="ask">Եթե մոդելը ճիշտ է, ինչքա՞ն մոտ է պատասխանը իրականին։</p>
+          <p class="how">MLE-ի ասիմպտոտիկ նորմալություն, Ֆիշերի ինֆորմացիա, ստանդարտ սխալներ։ Պիտակների փոխատեղում և անսահմանափակ ճշմարտանմանություն (σ → 0)։</p>
+        </div>
+        <div class="question">
+          <h3>Սխալ մոդել</h3>
+          <p class="ask">Եթե տվյալները խառնուրդ չեն, ի՞նչ է գնահատում EM-ը։</p>
+          <p class="how">KL-ով ամենամոտ մոդելը (White, 1982), սենդվիչ դիսպերսիա, ավելորդ բաղադրիչներ և դանդաղ n<sup>−1/4</sup> արագություն, BIC-ով բաղադրիչների քանակի ընտրություն։</p>
+        </div>
+      </div>
+
+      <h3>Աշխատանքի փուլերը</h3>
+      <ol class="phases" id="phases"></ol>
+
+      <div class="split">
+        <div class="table-scroll">
+          <table class="data">
+            <caption>Վեց սիմուլյացիա</caption>
+            <thead><tr><th scope="col">Փորձ</th><th scope="col">Հարց</th><th scope="col">Ինչ ենք փոխում</th><th scope="col">Ինչ ենք չափում</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Բաժանվածություն և արագություն</td><td>Կենտրոնների հեռավորությունը, 0.5σ-ից 4σ</td><td>Իտերացիաներ, MSE, զուգամիտության արագություն</td></tr>
+              <tr><td>2</td><td>Սկզբնարժեքավորում</td><td>K = 2, 3, 5, 10, պատահական կամ k-means++, մի քանի սկզբնակետ</td><td>Գլոբալ մաքսիմումին հասնելու տոկոս</td></tr>
+              <tr><td>3</td><td>σ → 0 փլուզում</td><td>n, K, սահմանափակումով և առանց</td><td>Փլուզման հաճախականություն</td></tr>
+              <tr><td>4</td><td>Ավելորդ բաղադրիչ</td><td>n = 100-ից 100 000</td><td>Սխալի թեքությունը log-log գրաֆիկում</td></tr>
+              <tr><td>5</td><td>Սխալ մոդել</td><td>t, skew-normal, lognormal խառնուրդներ</td><td>Ինչ է գտնում EM-ը, BIC-ի K-ն, ARI</td></tr>
+              <tr><td>6</td><td>Վստահության միջակայքեր</td><td>Ճիշտ և սխալ մոդել</td><td>95% CI-ի ծածկույթ. Louis, բութստրեպ, սենդվիչ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Իրական տվյալներ</h3>
+          <ul class="datasets">
+            <li><b>Մարդկանց հասակ</b><span>Տղամարդկանց և կանանց խառնուրդը մեկ գագաթ ունի։ Թաքցնում ենք սեռը և ստուգում, թե EM-ը կգտնի՞ այն։</span></li>
+            <li><b>Old Faithful գեյզեր</b><span>Հստակ երկու խումբ, որտեղ EM-ը աշխատում է արագ և վստահ։</span></li>
+            <li><b>Գալակտիկաների արագություններ</b><span>82 գալակտիկա։ Տարբեր հեղինակներ գտել են 3-ից 7 բաղադրիչ. քանի՞սն է ճիշտ։</span></li>
+            <li><b>Պինգվիններ</b><span>Տեսակները թաքցված են, իսկ չափումները ճիշտ նորմալ չեն։ Թեթև սխալ մոդելի օրինակ։</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROGRESS ===================== -->
+  <section class="block" id="progress" aria-labelledby="progress-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="display" id="progress-h">Առաջընթաց</h2>
+        <p>Տվյալները գալիս են <code>assets/progress.js</code> ֆայլից։ Փոխեք առաջադրանքի կարգավիճակը այնտեղ, և էջը կթարմանա։</p>
+      </div>
+      <div class="overall">
+        <p class="overall-num display" id="overall-num"></p>
+        <div>
+          <p class="overall-text" id="overall-text"></p>
+          <div class="track" id="track" role="img"></div>
+          <ul class="track-legend">
+            <li><i style="background:var(--ink)"></i>Արված</li>
+            <li><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--bar) 3px 6px)"></i>Ընթացքում</li>
+            <li><i style="background:var(--bar)"></i>Սպասում է</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Կարևոր ամսաթվեր</h3>
+      <ol class="milestones" id="milestones"></ol>
+      <div class="boards" id="boards"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PREVIEW ===================== -->
+  <section class="block" id="preview" aria-labelledby="preview-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="display" id="preview-h">Նախադիտում</h2>
+        <p>Հոդվածի և ներկայացման ընթացիկ տարբերակները։ Ինչ որ փոխվում է ֆայլերում, անմիջապես երևում է այստեղ։</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Նախադիտում">
+        <button class="tab" role="tab" id="tab-paper" aria-controls="panel-paper" aria-selected="true">Հոդված</button>
+        <button class="tab" role="tab" id="tab-slides" aria-controls="panel-slides" aria-selected="false" tabindex="-1">Ներկայացում</button>
+      </div>
+
+      <div role="tabpanel" id="panel-paper" aria-labelledby="tab-paper">
+        <div class="panel-tools">
+          <p>A4 էջեր, 12–15 էջ հիմնական տեքստ։ Գծանշված բլոկները դեռ գրելու ենք։</p>
+          <a class="btn btn-link" href="paper/index.html" target="_blank" rel="noopener">Բացել առանձին</a>
+          <a class="btn btn-link" href="paper/paper.pdf" download>Ներբեռնել PDF</a>
+        </div>
+        <iframe class="frame frame--paper" src="paper/index.html" title="Հոդվածի նախադիտում" loading="lazy"></iframe>
+        <div class="status-cols" id="paper-status"></div>
+      </div>
+
+      <div role="tabpanel" id="panel-slides" aria-labelledby="tab-slides" hidden>
+        <div class="panel-tools">
+          <p>16:9 սլայդներ։ Սեղմեք շրջանակի վրա և օգտագործեք ← → ստեղները։ F ստեղնը բացում է ամբողջ էկրանով։</p>
+          <a class="btn btn-link" href="slides/index.html" target="_blank" rel="noopener">Բացել առանձին</a>
+          <a class="btn btn-link" href="slides/slides.pdf" download>Ներբեռնել PDF</a>
+        </div>
+        <iframe class="frame frame--slides" src="slides/index.html" title="Ներկայացման նախադիտում" loading="lazy"></iframe>
+        <div class="status-cols" id="slides-status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Կիրառական վիճակագրության պրոյեկտ, ԵՊՀ ASDS, 2026։</p>
+    <p>Կոդը և տեքստերը <a href="https://github.com/papyan03/em-gaussian-mixtures">GitHub-ում</a>։</p>
+  </div>
+</footer>
+
+<script src="assets/progress.js"></script>
+<script src="assets/em-core.js"></script>
+<script src="assets/em-demo.js"></script>
+<script src="assets/hub.js"></script>
+</body>
+</html>

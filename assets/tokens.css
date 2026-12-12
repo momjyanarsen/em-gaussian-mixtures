@@ -1,0 +1,56 @@
+/* Self-hosted variable fonts (SIL Open Font License), so the condensed
+   width axis always works and nothing depends on a font CDN. */
+@font-face {
+  font-family: "EM Serif";
+  src: url("fonts/NotoSerifArmenian-VF.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap;
+}
+@font-face {
+  font-family: "EM Sans";
+  src: url("fonts/NotoSansArmenian-VF.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap;
+}
+
+/* Shared design tokens: site, paper and slides.
+   Two mixture components, two colours: lapis (component 1) and madder (component 2).
+   Ink is the mixture itself. */
+:root {
+  --paper: #EEF2F3;
+  --surface: #F8FAFA;
+  --ink: #17222B;
+  --muted: #55626C;
+  --rule: #C6CFD4;
+  --bar: #D3DADE;
+
+  --c1: #2D5DA8;
+  --c1-soft: #DCE5F2;
+  --c2: #B23A63;
+  --c2-soft: #F3DEE6;
+
+  --serif: "EM Serif", "Noto Serif Armenian", "Noto Serif", Georgia, serif;
+  --sans: "EM Sans", "Noto Sans Armenian", "Noto Sans", system-ui, sans-serif;
+
+  /* modular scale, ratio 1.25, base 17px */
+  --s-1: 0.8rem;
+  --s0: 1rem;
+  --s1: 1.25rem;
+  --s2: 1.563rem;
+  --s3: 1.953rem;
+  --s4: 2.441rem;
+  --s5: 3.815rem;
+
+  --gap: clamp(1rem, 2.5vw, 2rem);
+  --measure: 66ch;
+  --radius-s: 4px;
+  --radius-m: 10px;
+}
+
+/* Display type: the condensed cut of Noto Serif Armenian. */
+.display {
+  font-family: var(--serif);
+  font-stretch: 62.5%;
+  font-variation-settings: "wdth" 62.5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}

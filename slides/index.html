@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ե՞րբ է EM ալգորիթմը աշխատում. ներկայացում</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});document.documentElement.dataset.math='ready'"></script>
+</head>
+<body>
+<div class="viewport">
+<main class="stage" id="stage" aria-live="polite">
+
+  <section class="slide slide--title" aria-label="Վերնագիր">
+    <h1 class="display">Ե՞րբ է EM ալգորիթմը աշխատում</h1>
+    <p class="sub">Զուգամիտություն, ճշգրտություն և մոդելի սխալ ընտրություն Գաուսյան խառնուրդներում</p>
+    <div class="rule" aria-hidden="true"><span></span><span></span></div>
+    <p class="who"><b>Արսեն Մոմջյան, Գարեգին Պապյան, Կարեն Մարգարյան</b><br>Կիրառական վիճակագրություն, ASDS, ԵՊՀ, 2026</p>
+  </section>
+
+  <section class="slide" aria-label="Թաքնված խմբեր">
+    <h2 class="display">Թաքնված խմբեր</h2>
+    <p class="lead">Հասակների հիստոգրամը մեկ գագաթ ունի, թեև դրանում երկու խումբ կա։ Կարո՞ղ է ալգորիթմը տեսնել այն, ինչ աչքը չի տեսնում։</p>
+    <div class="figure">
+      <img src="../paper/figures/fig1-bimodality.svg" alt="Երկու նորմալ բաղադրիչների խառնուրդը 1σ, 2σ և 3σ հեռավորությունների դեպքում">
+      <p class="cap">Երկու հավասար բաղադրիչ. երկու գագաթ կա միայն երբ կենտրոնների հեռավորությունը 2σ-ից մեծ է։</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Մոդելը">
+    <h2 class="display">Մոդելը</h2>
+    <p class="lead">Ամեն դիտարկում գալիս է \(K\) նորմալ բաշխումներից մեկից, բայց չգիտենք, թե որից։</p>
+    \[ f(x\mid\theta)=\sum_{k=1}^{K}\pi_k\,\varphi(x\mid\mu_k,\sigma_k^2) \]
+    \[ \ell(\theta)=\sum_{i=1}^{n}\log\sum_{k=1}^{K}\pi_k\,\varphi(x_i\mid\mu_k,\sigma_k^2) \]
+    <p class="muted">Լոգարիթմը գումարի վրա է, ուստի MLE-ն փակ բանաձև չունի։</p>
+  </section>
+
+  <section class="slide" aria-label="EM-ը երկու քայլով">
+    <h2 class="display">EM-ը երկու քայլով</h2>
+    <div class="cols">
+      <div class="col c1">
+        <h3>E-քայլ. ով որտեղից է</h3>
+        <p>Բայեսի բանաձևով ամեն կետի համար գտնում ենք, թե ինչ հավանականությամբ է այն եկել ամեն բաղադրիչից.</p>
+        \[ r_{ik}=\frac{\pi_k\varphi(x_i\mid\mu_k,\sigma_k^2)}{\sum_j\pi_j\varphi(x_i\mid\mu_j,\sigma_j^2)} \]
+      </div>
+      <div class="col c2">
+        <h3>M-քայլ. կշռված MLE</h3>
+        <p>Ամեն բաղադրիչի պարամետրերը գնահատում ենք սովորականի պես, բայց \(r_{ik}\) կշիռներով.</p>
+        \[ \mu_k=\frac{\sum_i r_{ik}x_i}{\sum_i r_{ik}},\quad \pi_k=\frac1n\sum_i r_{ik} \]
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide--demo" aria-label="Կենդանի ցուցադրություն" data-demo>
+    <h2 class="display">Ահա թե ինչպես է այն աշխատում</h2>
+    <div id="slide-demo" class="screen-only"></div>
+    <figure class="figure print-only">
+      <img src="../paper/figures/fig2-em-iterations.svg" alt="EM-ի չորս վիճակ. սկզբում, 1, 5 իտերացիայից հետո և վերջում">
+      <p class="cap">PDF տարբերակում ցուցադրության փոխարեն. EM-ը 0, 1, 5 իտերացիայից հետո և զուգամիտելիս։</p>
+    </figure>
+  </section>
+
+  <section class="slide" aria-label="Երեք հարց">
+    <h2 class="display">Երեք հարց</h2>
+    <div class="three">
+      <div><h3>Զուգամիտություն</h3><p>Կանգ առնո՞ւմ է, որտե՞ղ և որքա՞ն արագ։</p></div>
+      <div><h3>Ճշգրտություն</h3><p>Ճիշտ մոդելի դեպքում որքա՞ն մոտ է պատասխանը իրականին։</p></div>
+      <div><h3>Սխալ մոդել</h3><p>Եթե տվյալները խառնուրդ չեն, ի՞նչ է գնահատում EM-ը։</p></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Ճշմարտանմանությունը չի նվազում">
+    <h2 class="display">Ճշմարտանմանությունը երբեք չի նվազում</h2>
+    <p class="lead">Ենսենի անհավասարությունից ամեն քայլում.</p>
+    \[ \ell(\theta^{(t+1)})\ \ge\ F\big(r^{(t)},\theta^{(t+1)}\big)\ \ge\ F\big(r^{(t)},\theta^{(t)}\big)\ =\ \ell(\theta^{(t)}) \]
+    <p class="muted">Բայց աճելը դեռ չի նշանակում, որ կհասնենք գլոբալ մաքսիմումին։ Եթե երկու բաղադրիչը սկսում են նույն կետից, նրանք երբեք չեն բաժանվի։</p>
+  </section>
+
+  <section class="slide" aria-label="Արդյունքներ">
+    <h2 class="display">Արդյունքներ</h2>
+    <div class="pending">Այստեղ կլինեն սիմուլյացիաների և իրական տվյալների գրաֆիկները։</div>
+  </section>
+
+  <section class="slide" aria-label="Ե՞րբ վստահել EM-ին">
+    <h2 class="display">Ե՞րբ վստահել EM-ին</h2>
+    <div class="pending">Եզրափակիչ ստուգաթերթը կավելացնենք, երբ արդյունքները պատրաստ լինեն։</div>
+  </section>
+
+  <section class="slide slide--title" aria-label="Շնորհակալություն">
+    <h1 class="display">Շնորհակալություն</h1>
+    <p class="sub">Հարցեր</p>
+    <div class="rule" aria-hidden="true"><span></span><span></span></div>
+    <p class="who">Կոդը, հոդվածը և սլայդները՝ github.com/papyan03/em-gaussian-mixtures</p>
+  </section>
+
+</main>
+</div>
+
+<div class="chrome" aria-label="Սլայդների կառավարում">
+  <button type="button" id="prev" aria-label="Նախորդ սլայդ">‹</button>
+  <span class="count" id="count"></span>
+  <button type="button" id="next" aria-label="Հաջորդ սլայդ">›</button>
+  <button type="button" id="full" aria-label="Ամբողջ էկրան">⛶</button>
+</div>
+<div class="progress" id="bar"></div>
+
+<script src="../assets/em-core.js"></script>
+<script src="../assets/em-demo.js"></script>
+<script src="slides.js"></script>
+</body>
+</html>

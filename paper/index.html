@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ե՞րբ է EM ալգորիթմը աշխատում. հոդված</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="paper.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});document.documentElement.dataset.math='ready'"></script>
+</head>
+<body>
+<p class="draft-flag">Սևագիր, 2026-12-12</p>
+
+<article class="sheet">
+
+<!-- ======================= TITLE PAGE ======================= -->
+<header class="title-page">
+  <p class="inst">Երևանի պետական համալսարան<br>Կիրառական վիճակագրություն և տվյալների գիտություն (ASDS)<br>Կիրառական վիճակագրություն, հետազոտական աշխատանք</p>
+  <h1 class="display">Ե՞րբ է EM ալգորիթմը աշխատում</h1>
+  <p class="subtitle">Զուգամիտություն, ճշգրտություն և մոդելի սխալ ընտրություն Գաուսյան խառնուրդներում</p>
+  <p class="en">When Does the EM Algorithm Work? Convergence, Accuracy and Model Misspecification in Gaussian Mixtures</p>
+  <div class="rule" aria-hidden="true"><span></span><span></span></div>
+  <dl class="authors">
+    <dt>Հեղինակներ</dt><dd>Արսեն Մոմջյան, Գարեգին Պապյան, Կարեն Մարգարյան</dd>
+    <dt>Դասախոս</dt><dd>Միքայել Պողոսյան</dd>
+  </dl>
+  <p class="place">Երևան, 2026</p>
+</header>
+
+<!-- ======================= ABSTRACT ======================= -->
+<section class="abstract" aria-labelledby="abs-h">
+  <h2 id="abs-h">Ամփոփում</h2>
+  <p>EM ալգորիթմը թաքնված փոփոխականներով մոդելներում առավելագույն ճշմարտանմանության գնահատականը գտնելու ամենատարածված միջոցն է։ Գաուսյան խառնուրդների օրինակով մենք ուսումնասիրում ենք երեք հարց. երբ և որքան արագ է ալգորիթմը զուգամիտում, որքան ճշգրիտ է ստացված գնահատականը, երբ մոդելը ճիշտ է, և ինչ է գնահատում ալգորիթմը, երբ տվյալները իրականում խառնուրդ չեն։ Տեսական արդյունքները ստուգում ենք սիմուլյացիաներով և ցույց ենք տալիս չորս իրական տվյալների հավաքածուի վրա։ <span class="check">Արդյունքների մասին նախադասությունը կավելացնենք վերջում։</span></p>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">Բովանդակություն</h2>
+  <ol>
+    <li><a href="#s1">Ներածություն</a></li>
+    <li><a href="#s2">Գաուսյան խառնուրդներ և EM ալգորիթմ</a></li>
+    <li><a href="#s3">Ինչու է EM-ը աշխատում</a></li>
+    <li><a href="#s4">Զուգամիտության արագություն</a></li>
+    <li><a href="#s5">Ճշգրտություն և նույնականացելիություն</a></li>
+    <li><a href="#s6">Սխալ մոդել</a></li>
+    <li><a href="#s7">Սիմուլյացիոն ուսումնասիրություն</a></li>
+    <li><a href="#s8">Իրական տվյալներ</a></li>
+    <li><a href="#s9">Քննարկում</a></li>
+  </ol>
+</nav>
+
+<!-- ======================= 1 ======================= -->
+<section id="s1">
+<h2 class="sec"><span class="n">1</span>Ներածություն</h2>
+<p>1894 թվականին Կարլ Պիրսոնը ուսումնասիրում էր Նեապոլի ծոցի ծովախեցգետինների չափումները։ Նրան թվում էր, որ տվյալները գալիս են ոչ թե մեկ, այլ երկու տարբեր պոպուլյացիայից։ Նա կառուցեց երկու նորմալ բաշխումների խառնուրդ և դրա հինգ պարամետրը գտավ մոմենտների մեթոդով։ Դրա համար ձեռքով լուծեց <span class="check">իններորդ աստիճանի բազմանդամային հավասարում</span>։ Այսօր նույն խնդիրը EM ալգորիթմը լուծում է վայրկյանների ընթացքում։</p>
+<p>Նման խնդիր կարող ենք դնել նաև մեր օրերում։ Ենթադրենք՝ ունենք մեծահասակների հասակների ցուցակ, բայց չգիտենք, թե որն է տղամարդու, որը՝ կնոջ։ Հասակների հիստոգրամը մեկ գագաթ ունի, թեև իրականում այն երկու խմբի խառնուրդ է։ Կարո՞ղ է ալգորիթմը «տեսնել» թաքնված խմբերը, երբ աչքը դրանք չի տեսնում։</p>
+<p>EM ալգորիթմը (Dempster, Laird, Rubin, 1977) այսպիսի խնդիրների ստանդարտ գործիքն է։ Այն պարզ է իրականացնել, և յուրաքանչյուր քայլում ճշմարտանմանությունը չի նվազում։ Սակայն ալգորիթմը կարող է կանգ առնել սխալ կետում, կարող է զուգամիտել շատ դանդաղ, և եթե մոդելը սխալ է, նրա տված պատասխանը կարող է նշանակել ոչ այն, ինչ մենք կարծում ենք։ Այս աշխատանքում մենք պատասխանում ենք երեք հարցի.</p>
+<ol>
+  <li><b>Զուգամիտություն.</b> կանգ առնո՞ւմ է ալգորիթմը, որտե՞ղ և որքա՞ն արագ։</li>
+  <li><b>Ճշգրտություն.</b> եթե մոդելը ճիշտ է, որքա՞ն մոտ է գնահատականը իրական պարամետրին։</li>
+  <li><b>Սխալ մոդել.</b> եթե տվյալները իրականում Գաուսյան խառնուրդ չեն, ի՞նչ է գնահատում EM-ը։</li>
+</ol>
+<p>Բաժին 2-ում ներկայացնում ենք մոդելը և ալգորիթմը։ Բաժիններ 3–6-ը տեսական պատասխաններն են, 7-րդը՝ սիմուլյացիաները, 8-րդը՝ իրական տվյալները։ Բաժին 9-ում ամփոփում ենք, թե երբ կարելի է վստահել EM-ին։</p>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section id="s2">
+<h2 class="sec"><span class="n">2</span>Գաուսյան խառնուրդներ և EM ալգորիթմ</h2>
+
+<h3>2.1 Մոդելը</h3>
+<p>\(K\) բաղադրիչով միաչափ Գաուսյան խառնուրդի խտությունն է</p>
+\[ f(x\mid\theta) = \sum_{k=1}^{K} \pi_k\, \varphi(x\mid\mu_k,\sigma_k^2), \qquad \pi_k\ge 0,\ \ \sum_{k=1}^K\pi_k = 1, \tag{1} \]
+<p>որտեղ \(\varphi(x\mid\mu,\sigma^2)\)-ն \(\mathcal N(\mu,\sigma^2)\) բաշխման խտությունն է, իսկ \(\theta=(\pi_1,\dots,\pi_K,\mu_1,\dots,\mu_K,\sigma_1^2,\dots,\sigma_K^2)\)։ \(\pi_k\)-ն կոչվում է \(k\)-րդ բաղադրիչի կշիռ։ Բազմաչափ դեպքում \(\sigma_k^2\)-ու փոխարեն ունենք \(\Sigma_k\) կովարիացիոն մատրից, և բոլոր բանաձևերը նույնն են։</p>
+<p>Խառնուրդը միշտ չէ, որ ունի այնքան գագաթ, որքան բաղադրիչ։ Երկու հավասար կշռով և հավասար դիսպերսիայով բաղադրիչների դեպքում խառնուրդը երկգագաթ է այն և միայն այն դեպքում, երբ կենտրոնների հեռավորությունը \(\Delta=|\mu_1-\mu_2|\) մեծ է \(2\sigma\)-ից (նկար 1)։ Հենց սա է պատճառը, որ հասակների հիստոգրամը մեկ գագաթ ունի։</p>
+<figure>
+  <img src="figures/fig1-bimodality.svg" alt="Երեք գրաֆիկ. երկու նորմալ բաղադրիչների խառնուրդը, երբ կենտրոնների հեռավորությունը 1σ, 2σ և 3σ է։ Առաջին երկուսում խառնուրդը մեկ գագաթ ունի, երրորդում՝ երկու։">
+  <figcaption><b>Նկար 1.</b> \(\tfrac12\mathcal N(-\Delta/2,1)+\tfrac12\mathcal N(\Delta/2,1)\) խառնուրդը։ Կապույտ և վարդագույն գծերը բաղադրիչներն են՝ բազմապատկած իրենց կշռով, մուգ գիծը նրանց գումարն է։ \(\Delta\le 2\sigma\) դեպքում խառնուրդը մեկ գագաթ ունի։</figcaption>
+</figure>
+
+<h3>2.2 Ինչու չենք կարող ուղղակի մաքսիմալացնել</h3>
+<p>\(x_1,\dots,x_n\) անկախ դիտարկումների լոգ-ճշմարտանմանությունն է</p>
+\[ \ell(\theta) = \sum_{i=1}^n \log \sum_{k=1}^K \pi_k\,\varphi(x_i\mid\mu_k,\sigma_k^2). \tag{2} \]
+<p>Լոգարիթմը գումարի վրա է, ոչ թե արտադրյալի։ Ածանցյալները զրոյի հավասարեցնելիս ստանում ենք հավասարումներ, որոնց բոլոր պարամետրերը կապված են իրար, և դրանք փակ լուծում չունեն։ Սա նման է Կոշիի մոդելին, որտեղ նույնպես MLE-ն բանաձև չունի, և այն պետք է գտնել թվային եղանակով։</p>
+
+<h3>2.3 Թաքնված փոփոխական</h3>
+<p>Ամեն \(x_i\)-ի համար ներմուծենք չդիտարկված \(Z_i\in\{1,\dots,K\}\) պիտակ, որը ցույց է տալիս, թե որ բաղադրիչից է եկել դիտարկումը.</p>
+\[ \mathbb P(Z_i=k)=\pi_k, \qquad X_i \mid Z_i=k \ \sim\ \mathcal N(\mu_k,\sigma_k^2). \]
+<p>Լրիվ հավանականության բանաձևով \(X_i\)-ի բաշխումը հենց (1) խառնուրդն է։ Եթե պիտակները հայտնի լինեին, խնդիրը շատ հեշտ կլիներ։ <em>Լրիվ տվյալների</em> լոգ-ճշմարտանմանությունը</p>
+\[ \ell_c(\theta) = \sum_{i=1}^n\sum_{k=1}^K \mathbf 1\{Z_i=k\}\,\big[\log\pi_k + \log\varphi(x_i\mid\mu_k,\sigma_k^2)\big] \tag{3} \]
+<p>բաժանվում է առանձին գումարելիների, և ամեն բաղադրիչի պարամետրերը կգնահատեինք միայն նրա դիտարկումներով։ EM-ի գաղափարն է՝ անհայտ \(\mathbf 1\{Z_i=k\}\)-ն փոխարինել նրա պայմանական սպասելիով։</p>
+
+<h3>2.4 E-քայլ</h3>
+<p>Թող \(\theta^{(t)}\)-ն լինի ընթացիկ գնահատականը։ Բայեսի բանաձևով</p>
+\[ r_{ik}^{(t)} = \mathbb P\big(Z_i=k\mid X_i=x_i;\theta^{(t)}\big) = \frac{\pi_k^{(t)}\varphi\big(x_i\mid\mu_k^{(t)},\sigma_k^{2(t)}\big)}{\sum_{j=1}^K \pi_j^{(t)}\varphi\big(x_i\mid\mu_j^{(t)},\sigma_j^{2(t)}\big)}. \tag{4} \]
+<p>\(r_{ik}\) թիվը կոչվում է \(k\)-րդ բաղադրիչի <em>պատասխանատվությունը</em> (responsibility) \(i\)-րդ դիտարկման համար։ (3)-ի պայմանական սպասելին տալիս է</p>
+\[ Q\big(\theta\mid\theta^{(t)}\big) = \mathbb E\big[\ell_c(\theta)\mid x;\theta^{(t)}\big] = \sum_{i=1}^n\sum_{k=1}^K r_{ik}^{(t)}\big[\log\pi_k + \log\varphi(x_i\mid\mu_k,\sigma_k^2)\big]. \tag{5} \]
+
+<h3>2.5 M-քայլ</h3>
+<p>\(Q\)-ն մաքսիմալացնում ենք ըստ \(\theta\)-ի։ Նշանակենք \(N_k=\sum_i r_{ik}^{(t)}\)։ \(\mu_k\)-ով և \(\sigma_k^2\)-ով ածանցելով, իսկ \(\pi_k\)-ի համար \(\sum_k\pi_k=1\) պայմանով Լագրանժի բազմապատկիչ օգտագործելով, ստանում ենք</p>
+\[ \pi_k^{(t+1)}=\frac{N_k}{n},\qquad \mu_k^{(t+1)}=\frac{1}{N_k}\sum_{i=1}^n r_{ik}^{(t)}x_i,\qquad \sigma_k^{2\,(t+1)}=\frac{1}{N_k}\sum_{i=1}^n r_{ik}^{(t)}\big(x_i-\mu_k^{(t+1)}\big)^2. \tag{6} \]
+<p>Սրանք սովորական նորմալ MLE-ներն են, միայն կշռված։ Ամեն դիտարկում \(k\)-րդ բաղադրիչին «տալիս է» իր \(r_{ik}\) մասը։</p>
+
+<div class="algo">
+  <span class="h">Ալգորիթմ 1. EM Գաուսյան խառնուրդի համար</span>
+  <ol>
+    <li>Ընտրել սկզբնական \(\theta^{(0)}\) (օրինակ՝ պատահական կետեր կամ k-means)։</li>
+    <li>E-քայլ. հաշվել \(r_{ik}^{(t)}\)-ն (4) բանաձևով։</li>
+    <li>M-քայլ. հաշվել \(\theta^{(t+1)}\)-ը (6) բանաձևերով։</li>
+    <li>Կանգնել, երբ \(\big|\ell(\theta^{(t+1)})-\ell(\theta^{(t)})\big|\)-ն բավական փոքր է, հակառակ դեպքում վերադառնալ 2-րդ քայլին։</li>
+  </ol>
+</div>
+<figure>
+  <img src="figures/fig2-em-iterations.svg" alt="EM ալգորիթմի չորս վիճակ նույն տվյալների վրա. սկզբում, մեկ, հինգ իտերացիայից հետո և զուգամիտելուց հետո։ Բաղադրիչները աստիճանաբար տեղափոխվում են դեպի տվյալների երկու խմբերը։">
+  <figcaption><b>Նկար 2.</b> EM-ը 500 կետի վրա, որոնք գեներացված են \(0.4\,\mathcal N(-1.25,1)+0.6\,\mathcal N(1.25,1)\) խառնուրդից։ Սկզբնակետը միտումնավոր վատն է. երկու միջինն էլ աջ կողմում են։ Ալգորիթմը զուգամիտեց 161 իտերացիայում, և \(\ell\)-ն աճեց ամեն քայլում։ Կոդը՝ <code>code/fig_em_iterations.py</code>։</figcaption>
+</figure>
+<aside class="todo"><span class="h">Գրելու ենք</span>
+  <ul>
+    <li>(6)-ի դուրսբերումը հավելվածում, քայլ առ քայլ։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section id="s3">
+<h2 class="sec"><span class="n">3</span>Ինչու է EM-ը աշխատում</h2>
+<h3>3.1 Ճշմարտանմանությունը չի նվազում</h3>
+<div class="thm">
+  <span class="h">Թեորեմ 1 (Dempster, Laird, Rubin, 1977)</span>
+  <p>EM ալգորիթմի ցանկացած իտերացիայի համար \(\ell(\theta^{(t+1)})\ge\ell(\theta^{(t)})\)։</p>
+</div>
+<div class="proof">
+<p><span class="h">Ապացույց.</span> Վերցնենք \(\{1,\dots,K\}\)-ի վրա ցանկացած դրական \(q_{i1},\dots,q_{iK}\) բաշխում։ Քանի որ լոգարիթմը գոգավոր է, Ենսենի անհավասարությունից</p>
+\[ \log\sum_{k}\pi_k\varphi_k(x_i) = \log\sum_k q_{ik}\,\frac{\pi_k\varphi_k(x_i)}{q_{ik}} \ \ge\ \sum_k q_{ik}\log\frac{\pi_k\varphi_k(x_i)}{q_{ik}}, \]
+<p>որտեղ \(\varphi_k(x)=\varphi(x\mid\mu_k,\sigma_k^2)\)։ \(i\)-ով գումարելով՝ \(\ell(\theta)\ge F(q,\theta)\), որտեղ \(F(q,\theta)=\sum_i\sum_k q_{ik}\log\big(\pi_k\varphi_k(x_i)/q_{ik}\big)\)։ Հավասարությունը տեղի ունի, երբ \(\pi_k\varphi_k(x_i)/q_{ik}\)-ն կախված չէ \(k\)-ից, այսինքն երբ \(q_{ik}\)-ն հենց հետին հավանականությունն է՝ \(q_{ik}=r_{ik}\)։</p>
+<p>Վերցնենք \(q=r^{(t)}\)։ Այդ դեպքում \(F(r^{(t)},\theta)=Q(\theta\mid\theta^{(t)})+C\), որտեղ \(C=-\sum_{i,k}r_{ik}^{(t)}\log r_{ik}^{(t)}\)-ն կախված չէ \(\theta\)-ից։ Ուստի</p>
+\[ \ell(\theta^{(t+1)}) \ \ge\ F\big(r^{(t)},\theta^{(t+1)}\big) \ \ge\ F\big(r^{(t)},\theta^{(t)}\big) \ =\ \ell(\theta^{(t)}). \]
+<p>Առաջին անհավասարությունը Ենսենն է, երկրորդը ճիշտ է, որովհետև \(\theta^{(t+1)}\)-ը մաքսիմալացնում է \(Q(\cdot\mid\theta^{(t)})\)-ն, իսկ հավասարությունը ճիշտ է, որովհետև \(q=r^{(t)}\) դեպքում Ենսենը դառնում է հավասարություն։ <span class="qed">∎</span></p>
+</div>
+
+<h3>3.2 Աճը դեռ չի նշանակում գլոբալ մաքսիմում</h3>
+<p>Թեորեմ 1-ը չի ասում, որ \(\theta^{(t)}\)-ն զուգամիտում է MLE-ին։ Պարզ օրինակ. եթե սկզբում երկու բաղադրիչները նույնն են՝ \(\mu_1^{(0)}=\mu_2^{(0)}\) և \(\sigma_1^{(0)}=\sigma_2^{(0)}\), ապա (4)-ից \(r_{ik}^{(0)}=\pi_k^{(0)}\) բոլոր \(i\)-երի համար։ M-քայլից հետո երկու բաղադրիչն էլ ունեն նույն \(\bar x\) միջինը և նույն նմուշային դիսպերսիան, և սա կրկնվում է ամեն իտերացիայում։ Ալգորիթմը երբեք չի բաժանում բաղադրիչները, թեև տվյալները կարող են ունենալ երկու հստակ խումբ։</p>
+<aside class="todo"><span class="h">Գրելու ենք</span>
+  <ul>
+    <li>Wu-ի (1983) թեորեմը. ինչ պայմաններում են սահմանային կետերը ստացիոնար կետեր։ Նշել, որ DLR-ի բնօրինակ ապացույցում սխալ կար։</li>
+    <li>Ստուգել, որ վերը նշված անշարժ կետը ստացիոնար կետ է, և պարզել, թե երբ է այն թամբակետ։</li>
+    <li>Կապ k-means-ի հետ. \(\sigma\to0\) սահմանում E-քայլը դառնում է «կոշտ» վերագրում։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section id="s4">
+<h2 class="sec"><span class="n">4</span>Զուգամիտության արագություն</h2>
+<aside class="todo"><span class="h">Պլանավորված բովանդակություն</span>
+  <ul>
+    <li>Լոկալ գծային զուգամիտություն. \(\theta^{(t+1)}-\hat\theta\approx J\,(\theta^{(t)}-\hat\theta)\), որտեղ \(J=I_c^{-1}I_m\)-ն բացակայող ինֆորմացիայի բաժինն է (DLR, 1977; Meng &amp; Rubin, 1991)։</li>
+    <li>Ինչու է EM-ը դանդաղ, երբ բաղադրիչները համընկնում են։ Կապ Ֆիշերի ինֆորմացիայի հետ։</li>
+    <li>EM-ը որպես գրադիենտային քայլ դրական որոշյալ մատրիցով (Xu &amp; Jordan, 1996)։ Համեմատություն Նյուտոնի մեթոդի հետ. արագություն և կայունություն։</li>
+    <li>Արագացումներ. Aitken, SQUAREM (կարճ)։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section id="s5">
+<h2 class="sec"><span class="n">5</span>Ճշգրտություն և նույնականացելիություն</h2>
+<aside class="todo"><span class="h">Պլանավորված բովանդակություն</span>
+  <ul>
+    <li>Նույնականացելիություն մինչև պիտակների տեղափոխություն (Teicher, 1963)։ Պիտակների փոխատեղում (label switching)։</li>
+    <li>Անսահմանափակ ճշմարտանմանություն. \(\mu_1=x_1\), \(\sigma_1\to0\) դեպքում \(\ell\to\infty\)։ Ինչու է սա վտանգավոր և ինչ անել (Hathaway, 1985)։</li>
+    <li>MLE-ի համապատասխանություն և ասիմպտոտիկ նորմալություն. \(\sqrt n(\hat\theta-\theta^*)\to\mathcal N(0,I(\theta^*)^{-1})\)։</li>
+    <li>Ստանդարտ սխալներ. Louis-ի բանաձև (1982), բութստրեպ։</li>
+    <li>Լավ բաժանված բաղադրիչներ և սկզբնարժեքավորում. Xu, Hsu, Maleki (2016), Balakrishnan, Wainwright, Yu (2017), Jin et al. (2016)։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section id="s6">
+<h2 class="sec"><span class="n">6</span>Սխալ մոդել</h2>
+<aside class="todo"><span class="h">Պլանավորված բովանդակություն</span>
+  <ul>
+    <li>White-ի թեորեմը (1982). \(\hat\theta_n\to\theta^\dagger=\arg\min_\theta \mathrm{KL}(P\,\|\,F_\theta)\)։</li>
+    <li>Սենդվիչ դիսպերսիա \(A^{-1}BA^{-1}\) և ինչու են սովորական CI-ները սխալ։</li>
+    <li>Ավելորդ բաղադրիչներ. տվյալները՝ \(\mathcal N(0,1)\), մոդելը՝ 2 բաղադրիչ։ Դանդաղ զուգամիտություն և \(n^{-1/4}\) ճշգրտություն (Dwivedi et al., 2020)։</li>
+    <li>Բաղադրիչների քանակի ընտրություն. BIC, ICL։ Ինչու LRT-ն \(\chi^2\) բաշխում չունի։</li>
+    <li>Ծանր պոչեր և թեքություն. BIC-ը ավելացնում է բաղադրիչներ, որոնք «խմբեր» չեն։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section id="s7">
+<h2 class="sec"><span class="n">7</span>Սիմուլյացիոն ուսումնասիրություն</h2>
+<p>Բոլոր փորձերում տվյալները գեներացնում ենք հայտնի մոդելից, որպեսզի իրական պատասխանը հայտնի լինի։ Յուրաքանչյուր պայման կրկնում ենք <span class="check">500</span> անգամ ֆիքսված seed-ով և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ EM-ը գրել ենք զրոյից (կոդը՝ <code>code/em_gmm.py</code>) և համեմատել ենք պատրաստի իրականացման հետ։</p>
+<aside class="todo"><span class="h">Փորձեր</span>
+  <ul>
+    <li>1. Բաժանվածություն և արագություն։</li>
+    <li>2. Սկզբնարժեքավորում և լոկալ մաքսիմումներ։</li>
+    <li>3. \(\sigma\to0\) փլուզում։</li>
+    <li>4. Ավելորդ բաղադրիչ, սխալը ըստ \(n\)-ի։</li>
+    <li>5. Սխալ մոդել. t, skew-normal, lognormal։</li>
+    <li>6. Վստահության միջակայքերի ծածկույթ։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section id="s8">
+<h2 class="sec"><span class="n">8</span>Իրական տվյալներ</h2>
+<aside class="todo"><span class="h">Օրինակներ</span>
+  <ul>
+    <li>Մարդկանց հասակ. խառնուրդ առանց երկու գագաթի։</li>
+    <li>Old Faithful գեյզեր։</li>
+    <li>Գալակտիկաների արագություններ (Roeder, 1990). քանի՞ բաղադրիչ։</li>
+    <li>Palmer penguins. թաքցված տեսակներ։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section id="s9">
+<h2 class="sec"><span class="n">9</span>Քննարկում</h2>
+<aside class="todo"><span class="h">Պլանավորված բովանդակություն</span>
+  <ul>
+    <li>Ստուգաթերթ. «EM-ին կարելի է վստահել, երբ…», «զգույշ եղեք, երբ…»։</li>
+    <li>Սահմանափակումներ և ինչ չենք ուսումնասիրել։</li>
+  </ul>
+</aside>
+</section>
+
+<!-- ======================= REFERENCES ======================= -->
+<section id="refs">
+<h2 class="sec">Գրականություն</h2>
+<ol class="refs">
+  <li>Balakrishnan, S., Wainwright, M. J., Yu, B. (2017). Statistical guarantees for the EM algorithm: from population to sample-based analysis. <em>Annals of Statistics</em>, 45(1), 77–120.</li>
+  <li>Dempster, A. P., Laird, N. M., Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. <em>JRSS B</em>, 39(1), 1–38.</li>
+  <li>Dwivedi, R., Ho, N., Khamaru, K., Wainwright, M. J., Jordan, M. I., Yu, B. (2020). Singularity, misspecification and the convergence rate of EM. <em>Annals of Statistics</em>, 48(6).</li>
+  <li>Hathaway, R. J. (1985). A constrained formulation of maximum-likelihood estimation for normal mixture distributions. <em>Annals of Statistics</em>, 13(2), 795–800.</li>
+  <li>Jin, C., Zhang, Y., Balakrishnan, S., Wainwright, M. J., Jordan, M. I. (2016). Local maxima in the likelihood of Gaussian mixture models. <em>NeurIPS</em>.</li>
+  <li>Louis, T. A. (1982). Finding the observed information matrix when using the EM algorithm. <em>JRSS B</em>, 44(2), 226–233.</li>
+  <li>McLachlan, G. J., Krishnan, T. (2008). <em>The EM Algorithm and Extensions</em>, 2nd ed. Wiley.</li>
+  <li>McLachlan, G. J., Peel, D. (2000). <em>Finite Mixture Models</em>. Wiley.</li>
+  <li>Pearson, K. (1894). Contributions to the mathematical theory of evolution. <em>Phil. Trans. R. Soc. A</em>, 185, 71–110.</li>
+  <li>Schilling, M. F., Watkins, A. E., Watkins, W. (2002). Is human height bimodal? <em>The American Statistician</em>, 56(3), 223–229.</li>
+  <li>Wasserman, L. (2004). <em>All of Statistics</em>. Springer.</li>
+  <li>White, H. (1982). Maximum likelihood estimation of misspecified models. <em>Econometrica</em>, 50(1), 1–25.</li>
+  <li>Wu, C. F. J. (1983). On the convergence properties of the EM algorithm. <em>Annals of Statistics</em>, 11(1), 95–103.</li>
+  <li>Xu, J., Hsu, D., Maleki, A. (2016). Global analysis of Expectation Maximization for mixtures of two Gaussians. <em>NeurIPS</em>.</li>
+  <li>Xu, L., Jordan, M. I. (1996). On convergence properties of the EM algorithm for Gaussian mixtures. <em>Neural Computation</em>, 8(1), 129–151.</li>
+</ol>
+<aside class="todo"><span class="h">Ստուգել</span>Գրականության բոլոր տվյալները (հատոր, էջեր) ստուգել բնօրինակներով։</aside>
+</section>
+
+</article>
+</body>
+</html>
