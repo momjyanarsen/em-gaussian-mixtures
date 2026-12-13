@@ -48,9 +48,9 @@ window.PROJECT = {
         { t: "Արագացում. Aitken, SQUAREM", owner: null, status: "todo" },
         { t: "Նույնականացելիություն, անսահմանափակ ճշմարտանմանություն", owner: null, status: "done" },
         { t: "Ասիմպտոտիկ ճշգրտություն, ստանդարտ սխալներ (Louis, SEM), սկզբնակետ", owner: null, status: "done" },
-        { t: "Սխալ մոդել. KL պրոյեկցիա, սենդվիչ դիսպերսիա", owner: null, status: "todo" },
-        { t: "Ավելորդ բաղադրիչ. θ ← θ − θ³ և n^(−1/4)", owner: null, status: "todo" },
-        { t: "Բաղադրիչների քանակ. BIC, ICL, LRT-ի խնդիրը", owner: null, status: "todo" }
+        { t: "Սխալ մոդել. KL պրոյեկցիա, սենդվիչ դիսպերսիա", owner: null, status: "done" },
+        { t: "Ավելորդ բաղադրիչ. θ ← θ − θ³ և n^(−1/4)", owner: null, status: "done" },
+        { t: "Բաղադրիչների քանակ. BIC, ICL, LRT-ի խնդիրը", owner: null, status: "done" }
       ]
     },
     {
@@ -97,7 +97,7 @@ window.PROJECT = {
     { title: "Ինչո՞ւ է EM-ն աշխատում", status: "doing" },
     { title: "Զուգամիտության արագություն", status: "doing" },
     { title: "Ճշգրտություն և նույնականացելիություն", status: "doing" },
-    { title: "Սխալ մոդել", status: "todo" },
+    { title: "Սխալ մոդել", status: "doing" },
     { title: "Սիմուլյացիոն ուսումնասիրություն", status: "todo" },
     { title: "Իրական տվյալներ", status: "todo" },
     { title: "Քննարկում", status: "todo" }
