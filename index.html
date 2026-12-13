@@ -114,7 +114,7 @@
               <tr><td>7</td><td>Ցենզուրացված տվյալներ</td><td>Ցենզուրացվածների բաժինը, 10%-ից 90%</td><td>Չափված արագությունն և տեսական (n − r)/n-ը</td></tr>
             </tbody>
           </table>
-          <p class="note">Բոլոր փորձերում ֆիքսում ենք seed-ը, կրկնում ենք 500 անգամ և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ Մեր EM-ը համեմատում ենք R-ի <code>mclust</code> և <code>mixtools</code> փաթեթների հետ։</p>
+          <p class="note">Բոլոր փորձերում ֆիքսում ենք seed-ը, կրկնում ենք 500 անգամ և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ Ամբողջ կոդը Python-ով է։ Մեր EM-ը համեմատում ենք scikit-learn-ի <span class="nw"><code>GaussianMixture</code>-ի</span> հետ։</p>
         </div>
         <div>
           <h3>Իրական տվյալներ</h3>
@@ -137,7 +137,7 @@
         <li><b>Զուգամիտության արագություն և արագացում</b><span>§4, Փորձ 1 (SQUAREM)</span></li>
         <li><b>Մոդելային կլաստերավորում</b><span>§6, §8 (BIC, ICL, պինգվիններ)</span></li>
         <li><b>EM զրոյից երկու բաղադրիչի համար</b><span><code>code/em_gmm.py</code></span></li>
-        <li><b>Համեմատություն mclust կամ mixtools փաթեթների հետ</b><span>§7, R</span></li>
+        <li><b>Համեմատություն mclust կամ mixtools փաթեթների հետ</b><span>§7, scikit-learn (Python)</span></li>
         <li><b>Մի քանի սկզբնակետ և պիտակների փոխատեղում</b><span>Փորձ 2</span></li>
         <li><b>Հղումներ բոլոր աղբյուրներին, տվյալներին և ծրագրերին</b><span>Գրականություն, 40 աղբյուր</span></li>
       </ul>
@@ -327,10 +327,10 @@
           <li><span class="yr">2016</span><div>
             <p class="cite"><b>Scrucca, Fop, Murphy, Raftery.</b> mclust 5: clustering, classification and density estimation using Gaussian finite mixture models. <i>The R Journal</i> 8(1), 289–317. <a href="https://doi.org/10.32614/RJ-2016-021">DOI</a></p>
             <p>R-ի <code>mclust</code> փաթեթը։</p>
-            <p class="use"><span class="tag tag-soft">Ծրագիր</span>§7. Համեմատում ենք մեր EM-ի հետ։</p></div></li>
-          <li><span class="yr">2009</span><div>
-            <p class="cite"><b>Benaglia, Chauveau, Hunter, Young.</b> mixtools: an R package for analyzing finite mixture models. <i>Journal of Statistical Software</i> 32(6), 1–29. <a href="https://doi.org/10.18637/jss.v032.i06">DOI</a></p>
-            <p>R-ի <code>mixtools</code> փաթեթը։</p>
+            <p class="use"><span class="tag tag-soft">Ծրագիր</span>Չենք օգտագործում. ամբողջ կոդը Python-ով է, ուստի համեմատում ենք scikit-learn-ի հետ։</p></div></li>
+          <li><span class="yr">2011</span><div>
+            <p class="cite"><b>Pedregosa et al.</b> Scikit-learn: machine learning in Python. <i>JMLR</i> 12, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">Հոդված</a></p>
+            <p>Python-ի <code>scikit-learn</code> գրադարանը. <code>GaussianMixture</code>-ը EM-ով գնահատում է գաուսյան խառնուրդներ և հաշվում է BIC-ը։</p>
             <p class="use"><span class="tag tag-soft">Ծրագիր</span>§7. Համեմատում ենք մեր EM-ի հետ։</p></div></li>
           <li><span class="yr">2020</span><div>
             <p class="cite"><b>Harris et al.</b> Array programming with NumPy. <i>Nature</i> 585, 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">DOI</a> <b>Virtanen et al.</b> SciPy 1.0. <i>Nature Methods</i> 17, 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">DOI</a> <b>Hunter</b> (2007). Matplotlib. <i>CiSE</i> 9(3), 90–95. <a href="https://doi.org/10.1109/MCSE.2007.55">DOI</a></p>

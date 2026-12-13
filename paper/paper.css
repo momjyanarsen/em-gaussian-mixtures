@@ -137,3 +137,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
 
 /* an inline formula and its suffix (θ-ն, x_i-ի) never split across lines */
 .nw { white-space: nowrap; }
+
+/* code listing (appendix) */
+pre.code{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;font-size:8pt;line-height:1.35;
+  background:#f6f6f4;border:1px solid #e2e2dc;border-radius:3px;padding:6px 9px;margin:6px 0 10px;
+  white-space:pre;overflow-x:auto;break-inside:avoid}

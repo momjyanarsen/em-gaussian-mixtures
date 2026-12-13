@@ -58,7 +58,7 @@ window.PROJECT = {
       text: "EM-ը զրոյից, հետո յոթ փորձ, որոնցում իրական պատասխանը հայտնի է։",
       tasks: [
         { t: "EM-ը զրոյից (Python, NumPy)", owner: null, status: "doing" },
-        { t: "Համեմատություն mclust-ի և mixtools-ի հետ (R)", owner: null, status: "todo" },
+        { t: "Համեմատություն scikit-learn-ի GaussianMixture-ի հետ (Python)", owner: null, status: "todo" },
         { t: "Փորձ 1. բաժանվածություն, արագություն, SQUAREM", owner: null, status: "todo" },
         { t: "Փորձ 2. սկզբնակետ, լոկալ մաքսիմումներ, պիտակներ", owner: null, status: "todo" },
         { t: "Փորձ 3. σ → 0 փլուզում", owner: null, status: "todo" },

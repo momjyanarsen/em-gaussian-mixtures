@@ -391,7 +391,7 @@
 <!-- ======================= 7 ======================= -->
 <section id="s7">
 <h2 class="sec"><span class="n">7</span>Սիմուլյացիոն ուսումնասիրություն</h2>
-<p>Բոլոր փորձերում տվյալները գեներացնում ենք հայտնի մոդելից, որպեսզի իրական պատասխանը հայտնի լինի։ Յուրաքանչյուր պայման կրկնում ենք <span class="check">500</span> անգամ ֆիքսված seed-ով և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ EM-ը գրել ենք զրոյից (կոդը՝ <code>code/em_gmm.py</code>) և համեմատել ենք պատրաստի իրականացման հետ։</p>
+<p>Բոլոր փորձերում տվյալները գեներացնում ենք հայտնի մոդելից, որպեսզի իրական պատասխանը հայտնի լինի։ Յուրաքանչյուր պայման կրկնում ենք <span class="check">500</span> անգամ ֆիքսված seed-ով և նշում ենք Մոնտե Կառլոյի ստանդարտ սխալը։ EM-ը գրել ենք զրոյից (կոդը՝ <code>code/em_gmm.py</code>, հիմնական մասը՝ Հավելված Ը-ում) և համեմատել ենք scikit-learn-ի <span class="nw"><code>GaussianMixture</code>-ի</span> հետ (Pedregosa et al., 2011)։</p>
 <aside class="todo"><span class="h">Փորձեր</span>
   <ul>
     <li>1. Բաժանվածություն և արագություն, EM և SQUAREM։</li>
@@ -401,7 +401,7 @@
     <li>5. Սխալ մոդել. t, skew-normal, lognormal։</li>
     <li>6. Վստահության միջակայքերի ծածկույթ։</li>
     <li>7. Ցենզուրացված տվյալներ. չափված արագությունն և <span class="nw">\((n-r)/n\)-ը</span>։</li>
-    <li>Մեր EM-ն և R-ի <code>mclust</code>, <code>mixtools</code> փաթեթները նույն տվյալների վրա (Scrucca et al., 2016; Benaglia et al., 2009)։</li>
+    <li>Մեր EM-ն և scikit-learn-ի <code>GaussianMixture</code>-ը նույն տվյալների վրա. նույն պատասխանը, ճշմարտանմանությունը, քայլերի թիվն ու ժամանակը։ Թեման առաջարկում է R-ի mclust կամ mixtools փաթեթները, բայց մեր ամբողջ կոդը Python-ով է։</li>
   </ul>
 </aside>
 </section>
@@ -512,6 +512,37 @@
 \[ \frac{\partial}{\partial s}\log\varphi(x\mid\mu,s)=-\frac1{2s}+\frac{(x-\mu)^2}{2s^2}, \]
 <p>\(s=s^\dagger\) կետում ստանում ենք \(A=1/(2s^2)\) և \(B=(\mu_4-s^2)/(4s^4)\), որտեղ <span class="nw">\(\mu_4\)-ը</span> չորրորդ կենտրոնական մոմենտն է։ Ուստի <span class="nw">\(\sqrt n(\hat s-s^\dagger)\)-ի</span> ասիմպտոտիկ դիսպերսիան \(A^{-1}BA^{-1}=\mu_4-s^2\) է, իսկ սովորական բանաձևը տալիս է \(A^{-1}=2s^2\)։ Ստյուդենտի \(t_5\) բաշխման համար \(\mu_4=9s^2\), ուստի իրական դիսպերսիան \(8s^2\) է՝ սովորականից 4 անգամ մեծ։ Ստանդարտ սխալը 2 անգամ փոքր է, ուստի սովորական միջակայքի ծածկույթը \(\mathbb P(|Z|\le0.98)\) է, այսինքն՝ \(2\Phi(0.98)-1\approx0.673\)։ Միջինի համար \(A=B=1/s\), իսկ խառն անդամները զրո են, որովհետև բաշխումը համաչափ է։ <span class="qed">∎</span></p>
 </div>
+<h3>Ը. Կոդի հիմնական մասը</h3>
+<p>Ստորև մեր EM-ի հիմնական մասն է՝ <code>code/em_gmm.py</code> ֆայլից, մի փոքր կրճատված։ E-քայլը պատասխանատվությունները հաշվում է լոգարիթմների միջոցով (log-sum-exp հնարքով), որպեսզի շատ փոքր խտությունները զրո չդառնան։ M-քայլում Պնդում 2.7-ի բանաձևերն են. <code>reg</code> փոքր թիվը գումարվում է կովարիացիոն մատրիցի անկյունագծին, որպեսզի դիսպերսիան զրո չդառնա (տե՛ս §5)։ Ամբողջ կոդը (սիմուլյացիաներ, նկարներ, տվյալների մշակում) նախագծի ռեպոզիտորիայի <code>code/</code> պանակում է։</p>
+<pre class="code">def e_step(x, weights, means, covs):
+    """Responsibilities and log-likelihood."""
+    logp = np.column_stack([np.log(w) + log_gauss(x, m, c)
+                            for w, m, c in zip(weights, means, covs)])
+    mx = logp.max(axis=1, keepdims=True)
+    lse = mx[:, 0] + np.log(np.exp(logp - mx).sum(axis=1))
+    return np.exp(logp - lse[:, None]), lse.sum()
+
+def m_step(x, resp, reg=1e-6):
+    n, d = x.shape
+    nk = resp.sum(axis=0)                       # N_k
+    weights = nk / n
+    means = (resp.T @ x) / nk[:, None]
+    covs = np.empty((len(nk), d, d))
+    for j in range(len(nk)):
+        diff = x - means[j]
+        covs[j] = (resp[:, j, None] * diff).T @ diff / nk[j] + reg * np.eye(d)
+    return weights, means, covs
+
+def fit_gmm(x, start, tol=1e-8, max_iter=5000):
+    w, mu, cov = start
+    resp, ll = e_step(x, w, mu, cov)
+    for it in range(1, max_iter + 1):
+        w, mu, cov = m_step(x, resp)
+        resp, ll_new = e_step(x, w, mu, cov)
+        if abs(ll_new - ll) &lt;= tol * abs(ll_new):   # relative gain
+            break
+        ll = ll_new
+    return w, mu, cov, ll_new, it</pre>
 </section>
 
 <!-- ======================= REFERENCES ======================= -->
@@ -519,7 +550,6 @@
 <h2 class="sec">Գրականություն</h2>
 <ol class="refs">
   <li>Balakrishnan, S., Wainwright, M. J., Yu, B. (2017). Statistical guarantees for the EM algorithm: from population to sample-based analysis. <em>Annals of Statistics</em>, 45(1), 77–120. <a href="https://doi.org/10.1214/16-AOS1435">doi:10.1214/16-AOS1435</a></li>
-  <li>Benaglia, T., Chauveau, D., Hunter, D. R., Young, D. S. (2009). mixtools: an R package for analyzing finite mixture models. <em>Journal of Statistical Software</em>, 32(6), 1–29. <a href="https://doi.org/10.18637/jss.v032.i06">doi:10.18637/jss.v032.i06</a></li>
   <li>Biernacki, C., Celeux, G., Govaert, G. (2000). Assessing a mixture model for clustering with the integrated completed likelihood. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 22(7), 719–725. <a href="https://doi.org/10.1109/34.865189">doi:10.1109/34.865189</a></li>
   <li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine Learning</em>, ch. 9. Springer.</li>
   <li>Boyles, R. A. (1983). On the convergence of the EM algorithm. <em>Journal of the Royal Statistical Society, Series B</em>, 45(1), 47–50. <a href="https://doi.org/10.1111/j.2517-6161.1983.tb01229.x">doi:10.1111/j.2517-6161.1983.tb01229.x</a></li>
@@ -542,13 +572,13 @@
   <li>McLachlan, G. J., Peel, D. (2000). <em>Finite Mixture Models</em>. Wiley.</li>
   <li>Meng, X.-L., Rubin, D. B. (1991). Using EM to obtain asymptotic variance-covariance matrices: the SEM algorithm. <em>Journal of the American Statistical Association</em>, 86(416), 899–909. <a href="https://doi.org/10.1080/01621459.1991.10475130">doi:10.1080/01621459.1991.10475130</a></li>
   <li>Neal, R. M., Hinton, G. E. (1998). A view of the EM algorithm that justifies incremental, sparse, and other variants. In M. I. Jordan (ed.), <em>Learning in Graphical Models</em>, 355–368. Springer. <a href="https://doi.org/10.1007/978-94-011-5014-9_12">doi:10.1007/978-94-011-5014-9_12</a></li>
+  <li>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., Duchesnay, É. (2011). Scikit-learn: machine learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">jmlr.org/papers/v12/pedregosa11a.html</a></li>
   <li>Pearson, K. (1894). Contributions to the mathematical theory of evolution. <em>Philosophical Transactions of the Royal Society of London A</em>, 185, 71–110. <a href="https://doi.org/10.1098/rsta.1894.0003">doi:10.1098/rsta.1894.0003</a></li>
   <li>Postman, M., Huchra, J. P., Geller, M. J. (1986). Probes of large-scale structure in the Corona Borealis region. <em>Astronomical Journal</em>, 92, 1238–1247. <a href="https://doi.org/10.1086/114257">doi:10.1086/114257</a></li>
   <li>Redner, R. A., Walker, H. F. (1984). Mixture densities, maximum likelihood and the EM algorithm. <em>SIAM Review</em>, 26(2), 195–239. <a href="https://doi.org/10.1137/1026034">doi:10.1137/1026034</a></li>
   <li>Roeder, K. (1990). Density estimation with confidence sets exemplified by superclusters and voids in the galaxies. <em>Journal of the American Statistical Association</em>, 85(411), 617–624. <a href="https://doi.org/10.1080/01621459.1990.10474918">doi:10.1080/01621459.1990.10474918</a></li>
   <li>Schilling, M. F., Watkins, A. E., Watkins, W. (2002). Is human height bimodal? <em>The American Statistician</em>, 56(3), 223–229. <a href="https://doi.org/10.1198/00031300265">doi:10.1198/00031300265</a></li>
   <li>Schwarz, G. (1978). Estimating the dimension of a model. <em>Annals of Statistics</em>, 6(2), 461–464. <a href="https://doi.org/10.1214/aos/1176344136">doi:10.1214/aos/1176344136</a></li>
-  <li>Scrucca, L., Fop, M., Murphy, T. B., Raftery, A. E. (2016). mclust 5: clustering, classification and density estimation using Gaussian finite mixture models. <em>The R Journal</em>, 8(1), 289–317. <a href="https://doi.org/10.32614/RJ-2016-021">doi:10.32614/RJ-2016-021</a></li>
   <li>Teicher, H. (1963). Identifiability of finite mixtures. <em>Annals of Mathematical Statistics</em>, 34(4), 1265–1269. <a href="https://doi.org/10.1214/aoms/1177703862">doi:10.1214/aoms/1177703862</a></li>
   <li>Varadhan, R., Roland, C. (2008). Simple and globally convergent methods for accelerating the convergence of any EM algorithm. <em>Scandinavian Journal of Statistics</em>, 35(2), 335–353. <a href="https://doi.org/10.1111/j.1467-9469.2007.00585.x">doi:10.1111/j.1467-9469.2007.00585.x</a></li>
   <li>Virtanen, P. et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17, 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
