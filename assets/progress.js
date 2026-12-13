@@ -2,7 +2,7 @@
    status: "done" | "doing" | "todo"
    owner:  one of the team ids below, or null when not assigned yet. */
 window.PROJECT = {
-  updated: "2026-12-12",
+  updated: "2026-12-13",
 
   team: [
     { id: "arsen", name: "Արսեն Մոմջյան" },
@@ -46,7 +46,8 @@ window.PROJECT = {
         { t: "Զուգամիտության արագություն և բացակայող ինֆորմացիա", owner: null, status: "done" },
         { t: "Ցենզուրացված տվյալներ. արագությունը (n − r)/n է", owner: null, status: "done" },
         { t: "Արագացում. Aitken, SQUAREM", owner: null, status: "todo" },
-        { t: "Նույնականացելիություն, անսահմանափակ ճշմարտանմանություն", owner: null, status: "todo" },
+        { t: "Նույնականացելիություն, անսահմանափակ ճշմարտանմանություն", owner: null, status: "done" },
+        { t: "Ասիմպտոտիկ ճշգրտություն, ստանդարտ սխալներ (Louis, SEM), սկզբնակետ", owner: null, status: "done" },
         { t: "Սխալ մոդել. KL պրոյեկցիա, սենդվիչ դիսպերսիա", owner: null, status: "todo" },
         { t: "Ավելորդ բաղադրիչ. θ ← θ − θ³ և n^(−1/4)", owner: null, status: "todo" },
         { t: "Բաղադրիչների քանակ. BIC, ICL, LRT-ի խնդիրը", owner: null, status: "todo" }
@@ -96,7 +97,7 @@ window.PROJECT = {
     { title: "Գաուսյան խառնուրդներ և EM ալգորիթմ", status: "doing" },
     { title: "Ինչո՞ւ է EM-ն աշխատում", status: "doing" },
     { title: "Զուգամիտության արագություն", status: "doing" },
-    { title: "Ճշգրտություն և նույնականացելիություն", status: "todo" },
+    { title: "Ճշգրտություն և նույնականացելիություն", status: "doing" },
     { title: "Սխալ մոդել", status: "todo" },
     { title: "Սիմուլյացիոն ուսումնասիրություն", status: "todo" },
     { title: "Իրական տվյալներ", status: "todo" },
