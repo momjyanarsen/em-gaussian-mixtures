@@ -1,26 +1,28 @@
 """Show how many PDF pages each section of the paper takes, against the budget.
 
-The budget (STYLE.md, section 6): title page and sections 1-9 fit in 25 pages;
-the appendix and the references come after and are not counted.
+The budget (STYLE.md, section 6): the main text, sections 1-9, is about 15
+pages (the guideline in the course's project description is 8-15 pages of main
+text, excluding appendices and code). The title page, abstract and contents
+are not counted; the appendix and references start on new pages after it.
 Usage: python3 tools/page_budget.py [paper/paper.pdf]
-Needs pdftotext (poppler-utils).
+Needs pdftotext and pdfinfo (poppler-utils).
 """
 import re
 import subprocess
 import sys
 
 PDF = sys.argv[1] if len(sys.argv) > 1 else "paper/paper.pdf"
-LIMIT = 25
+LIMIT = 15
 # (label, heading text as it appears in the PDF, budget in pages)
 SECTIONS = [
-    ("Title, abstract, 1", "Ներածություն", 2.5),
-    ("2 Model and EM", "Գաուսյան խառնուրդներ և EM ալգորիթմ", 4),
-    ("3 Why EM works", "Ինչո՞ւ է EM-ն աշխատում", 2),
-    ("4 Rate", "Զուգամիտության արագություն", 3.5),
-    ("5 Accuracy", "Ճշգրտություն և նույնականացելիություն", 3),
-    ("6 Misspecification", "Սխալ մոդել", 3),
-    ("7 Simulations", "Սիմուլյացիոն ուսումնասիրություն", 4),
-    ("8 Real data", "Իրական տվյալներ", 2),
+    ("1 Introduction", "Ներածություն", 1),
+    ("2 Model and EM", "Գաուսյան խառնուրդներ և EM ալգորիթմ", 2.5),
+    ("3 Why EM works", "Ինչո՞ւ է EM-ն աշխատում", 1.5),
+    ("4 Rate", "Զուգամիտության արագություն", 2),
+    ("5 Accuracy", "Ճշգրտություն և նույնականացելիություն", 2),
+    ("6 Misspecification", "Սխալ մոդել", 2),
+    ("7 Simulations", "Սիմուլյացիոն ուսումնասիրություն", 2.5),
+    ("8 Real data", "Իրական տվյալներ", 1),
     ("9 Discussion", "Քննարկում", 0.5),
     ("Appendix", "Հավելված", None),
     ("References", "Գրականություն", None),
@@ -49,13 +51,12 @@ def find_heading(title, start_page):
 
 # Section starts; the table of contents on page 2 also lists titles, so search
 # each heading after the previous one and skip the contents page.
-starts, prev = [], 3
+starts, prev = [], 2
 for label, title, budget in SECTIONS:
     n = find_heading(title, prev)
     starts.append(n)
     if n:
         prev = n
-starts[0] = 1  # the title page opens the counted part
 
 print(f"{'section':22} {'pages':>9} {'budget':>7}")
 for i, (label, title, budget) in enumerate(SECTIONS):
@@ -67,8 +68,10 @@ for i, (label, title, budget) in enumerate(SECTIONS):
     btxt = f"{budget:g}" if budget else "-"
     print(f"{label:22} {f'{a}-{b}':>9} {btxt:>7}")
 
-# The appendix starts on a new page, so the counted part ends just before it.
+# The appendix starts on a new page, so the main text ends just before it.
 app = starts[[lab for lab, _, _ in SECTIONS].index("Appendix")]
+first = starts[0] or 1
 end = (app - 1) if app else pages
-print(f"\nCounted part: pages 1-{end} of {LIMIT} allowed"
-      f" ({'OK' if end <= LIMIT else f'over by {end - LIMIT}'}).")
+n_main = end - first + 1
+print(f"\nMain text (sections 1-9): pages {first}-{end}, {n_main} pages; budget {LIMIT}"
+      f" ({'OK' if n_main <= LIMIT else f'over by {n_main - LIMIT}'}).")
