@@ -1,0 +1,61 @@
+{
+ "reps_a": 500,
+ "B": 199,
+ "rows_a": [
+  {
+   "n": 200,
+   "runs": 500,
+   "bad_fit": 0,
+   "no_wald": 0,
+   "cover_wald": 0.902,
+   "se_wald": 0.013296315279053816,
+   "cover_boot": 0.942,
+   "se_boot": 0.010453324829928518,
+   "mean_se": 0.25652814236982013,
+   "sd_err": 0.2822901753652319,
+   "wald_len": 1.005590318089695,
+   "boot_len": 1.118601483211959,
+   "min_boot": 197
+  },
+  {
+   "n": 1000,
+   "runs": 500,
+   "bad_fit": 0,
+   "no_wald": 0,
+   "cover_wald": 0.946,
+   "se_wald": 0.010107818755794947,
+   "cover_boot": 0.946,
+   "se_boot": 0.010107818755794947,
+   "mean_se": 0.11133509719749093,
+   "sd_err": 0.11313991720306052,
+   "wald_len": 0.43643358101416446,
+   "boot_len": 0.44387207949381297,
+   "min_boot": 199
+  }
+ ],
+ "reps_b": 5000,
+ "rows_b": [
+  {
+   "n": 200,
+   "cover_ordinary": 0.7478,
+   "se_ordinary": 0.006141582206565341,
+   "cover_sandwich": 0.887,
+   "se_sandwich": 0.004477298292497385
+  },
+  {
+   "n": 2000,
+   "cover_ordinary": 0.7054,
+   "se_ordinary": 0.006446872730246813,
+   "cover_sandwich": 0.9234,
+   "se_sandwich": 0.0037611817291909734
+  },
+  {
+   "n": 20000,
+   "cover_ordinary": 0.6956,
+   "se_ordinary": 0.006507543929932398,
+   "cover_sandwich": 0.9454,
+   "se_sandwich": 0.003213062090903317
+  }
+ ],
+ "asymptotic_ordinary": 0.6729138813446154
+}

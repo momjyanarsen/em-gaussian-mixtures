@@ -92,6 +92,15 @@ figure img { width: 100%; display: block; }
 figcaption { font-family: var(--sans); font-size: 9pt; line-height: 1.45; color: var(--muted); margin-top: 2mm; }
 figcaption b { color: var(--ink); font-weight: 600; }
 
+/* result tables: numbers right-aligned in tabular figures, light rules only */
+.tbl { margin: 4mm 0 5mm; break-inside: avoid; }
+.tbl table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 9pt; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: .9mm 2mm; text-align: right; border-bottom: .5px solid var(--rule); }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl thead th { font-weight: 600; border-bottom: 1px solid var(--ink); }
+.tbl caption { caption-side: top; text-align: left; font-family: var(--sans); font-size: 9pt; line-height: 1.45; color: var(--muted); padding-bottom: 1.5mm; }
+.tbl caption b { color: var(--ink); font-weight: 600; }
+
 /* parts still to be written: visible in drafts, marked by a dashed rule */
 .todo {
   margin: 3mm 0 5mm; padding: 3mm 4.5mm;
